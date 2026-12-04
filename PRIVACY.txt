@@ -1,0 +1,40 @@
+﻿DATACLERK – PRIVACY NOTE
+
+December 2026
+
+In short: DataClerk works on your own computer. Your files and what is in
+them never leave the computer unless you send them yourself.
+
+WHAT STAYS ON YOUR COMPUTER
+- Every file you open, check, clean, convert or reconcile, and every result.
+- The audit log (which files were made, when, and by which Windows user).
+- Your settings, saved jobs, database connections and licence key.
+- Database and email passwords you choose to remember, protected by Windows
+  for your Windows user only.
+If your organisation uses a shared team folder, saved jobs and audit logs are
+also written there, as you or your IT team set it up.
+
+WHEN DATACLERK GOES ONLINE – ONLY THESE CASES
+1. Update notice, if you allow it: once a week the app reads a small version
+   note from the DataClerk website. Nothing about you, your files or your
+   computer is sent. The website's host (GitHub) can see the address of the
+   computer that asks, as any website can. Switch it off in Help › Updates.
+2. Check for Updates in Help: the same note, when you press the button.
+3. Emails you send with Email Payslips or Email Them: each email goes from
+   the account or Outlook you choose to the addresses in your file, with
+   the document for that person. We never see these emails.
+4. Databases you connect: the query goes to the database server you set up.
+
+WHAT WE NEVER DO
+- No tracking, analytics or telemetry.
+- No uploading of files, results or the audit log.
+- No AI or cloud service reads your data.
+- Problem reports are made only when you press Make Problem Report; the zip
+  is saved on your computer for you to email if you wish. It holds logs and
+  settings, never your data, licence key or protection key.
+
+Personal data in your files (names, Ghana Card numbers, salaries and so on)
+remains under your control and your responsibility as the data controller
+under Ghana's Data Protection Act, 2012 (Act 843).
+
+Questions: Jeremiah Amponsah – amponsah.jeremiah@yahoo.com – +233 55 808 1323

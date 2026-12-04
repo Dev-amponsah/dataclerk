@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataClerk – your office clerk for data and documents</title>
+<meta name="description" content="DataClerk checks, cleans, reconciles, converts and reports on Excel, CSV, PDF and database data, entirely on your own Windows computer. Made in Ghana.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F8F7}
+a{color:#0F766E}a:hover{color:#0B5F58}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;margin:0}
+.accent-line{height:4px;background:linear-gradient(90deg,#14B8A6,#FF7A5C,#14B8A6);background-size:200% 100%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}
+.rotator{display:block;height:1.12em;overflow:hidden;color:#FFB9A8}.rotator>span{display:block;animation:words 12.5s cubic-bezier(.75,0,.25,1) infinite}.rotator>span>span{display:block;height:1.12em;white-space:nowrap}
+@keyframes words{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-1.12em)}40%,56%{transform:translateY(-2.24em)}60%,76%{transform:translateY(-3.36em)}80%,96%{transform:translateY(-4.48em)}100%{transform:translateY(-5.6em)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#FFFFFF;color:#132826;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;box-shadow:0 14px 34px rgba(4,40,37,.35);animation:rise .9s cubic-bezier(.2,.7,.2,1) both,bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.btn-gold{position:relative;overflow:hidden}.btn-gold::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,62%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
+.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,79,74,.14)}
+.g2,.g3,.g3s,.g4{display:grid}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3,.g3s{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.g3s{grid-template-columns:1fr}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.trial{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+.btn-gold{background:#FF7A5C;color:#3D0F05;text-decoration:none}
+.btn-gold:hover{background:#FF8E74;color:#3D0F05}
+.btn-ghost{color:#FFFFFF;text-decoration:none;border:1px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.10);color:#FFFFFF}
+.navlink{color:#D5F0EB;text-decoration:none}
+.navlink:hover{color:#FFFFFF}
+
+html{scroll-behavior:smooth}img{max-width:100%}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #132826; background: #F4F8F7; min-height: 100vh">
+
+<header style="background: #0B4F4A">
+<div class="accent-line"></div>
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0F766E"/><rect x="9" y="8" width="13" height="17" rx="3" fill="#99F6E4"/><rect x="13" y="11" width="14" height="18" rx="3" fill="#FFFFFF"/><rect x="16" y="15" width="8" height="2" rx="1" fill="#CCFBF1"/><rect x="16" y="19" width="8" height="2" rx="1" fill="#CCFBF1"/><circle cx="27" cy="27" r="6" fill="#FF7A5C"/><path d="M24.5 27l1.8 1.8 3.4-3.6" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">DataClerk</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="#tools">Tools</a>
+<a class="navlink" href="#sectors">Sectors</a>
+<a class="navlink" href="#security">For IT</a>
+<a class="navlink" href="#pricing">Licences</a>
+<a class="navlink" href="#download">Download</a>
+<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 11px 18px; border-radius: 10px; font-weight: 600">Download the free trial</a>
+</div>
+</nav>
+</header>
+
+<section id="top" style="background: linear-gradient(135deg, #0B4F4A 0%, #0F766E 55%, #14A08F 100%); color: #FFFFFF; padding: 56px 24px 0">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; padding-bottom: 56px">
+<p class="rise d1" style="margin: 0 0 16px; color: #FFD2C6; font-weight: 600; font-size: 15px">For finance, audit, HR and operations teams in Ghana</p>
+<h1 class="rise d2" style="font-size: clamp(38px, 5vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Your office clerk for <span class="sr-only">data and documents.</span><span class="rotator" aria-hidden="true"><span><span>bank statements.</span><span>payroll.</span><span>spreadsheets.</span><span>PDFs.</span><span>audits.</span><span>bank statements.</span></span></span></h1>
+<p class="rise d3" style="margin: 22px 0 0; font-size: 19px; line-height: 1.6; color: #D5F0EB; max-width: 560px">DataClerk checks, cleans, reconciles, converts and reports on your Excel, CSV and PDF files, entirely on your own computer. No internet, no cloud, and your original files are never changed.</p>
+<div class="rise d4" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 15px 24px; border-radius: 12px; font-weight: 600; font-size: 16px">Download the 14-day free trial</a>
+<a class="btn-ghost" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20demo" style="padding: 15px 24px; border-radius: 12px; font-weight: 600; font-size: 16px">Book a 10-minute demo</a>
+</div>
+<p class="rise d5" style="margin: 20px 0 0; font-size: 14px; color: #B9E3DB">Windows 10 and 11 · installs without admin rights</p>
+</div>
+<div class="rise d3" style="flex: 1.25 1 480px; min-width: 0; align-self: flex-end; position: relative">
+<div class="chip" style="top: 34px; left: 16px; animation-delay: 1.1s, 2s"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12865B"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Reconciled · difference 0.00</div>
+<div class="chip" style="top: 150px; right: 14px; animation-delay: 1.4s, 3.2s"><span style="display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: #0F766E; color: #FFFFFF; font-size: 13px; font-weight: 800">A</span>Quality score A</div>
+<div class="chip" style="bottom: 40px; left: 46px; animation-delay: 1.7s, 2.6s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8442F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Payslips ready · one PDF each</div>
+<div style="border-radius: 14px 14px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.18); border-bottom: 0; box-shadow: 0 -10px 50px rgba(0,0,0,.35)">
+<img src="home.jpg" alt="DataClerk home screen with the tools grouped by job" style="display: block; width: 100%; height: auto">
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Three promises" style="background: #FFFFFF; border-bottom: 1px solid #DFE8E6">
+<div class="g3s" style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; gap: 24px">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+<div><h3 style="font-size: 17px">Stays on your computer</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">No uploads, no cloud, no AI service. Client and staff data never leave the office.</p></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg>
+<div><h3 style="font-size: 17px">Originals never changed</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Every result is a new file. Your source spreadsheets and statements stay exactly as they were.</p></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+<div><h3 style="font-size: 17px">Every file on record</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">A tamper-evident audit log fingerprints each file DataClerk makes, ready for your auditors.</p></div>
+</div>
+</div>
+</section>
+
+<section id="tools" style="padding: 80px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.01em; max-width: 720px">The monthly jobs that eat your week, done in minutes.</h2>
+<p style="margin: 14px 0 0; font-size: 18px; color: #4A615E; max-width: 680px; line-height: 1.6">More than 40 tools, grouped by the work you already do. Each one starts with a file and ends with a report you can sign.</p>
+<div class="g4" style="gap: 20px; margin-top: 40px">
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #0F766E">Check and clean</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Score a file A to D and list every problem. Fix names, phones, dates and IDs. Find duplicate people and accounts, even with different spellings.</p>
+</div>
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #12865B">Reconcile</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Bank reconciliation from Excel or the PDF statement the bank emails you, MTN, Telecel and AT mobile money, open items carried to next month.</p>
+</div>
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #B4500A">Payroll and budgets</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Check PAYE and SSNIT against GRA rates, make a payslip PDF for every worker, compare spending with the budget and forecast the coming months.</p>
+</div>
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #7A2DD6">Audit</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Missing and repeated invoice numbers, ageing, audit samples you can repeat, Benford's Law, and a monthly findings report with charts.</p>
+</div>
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #0E7490">Documents</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">PDF to Word or Excel, merge, split, compress, sign, add page numbers and read scanned pages. 35 tools, no Word and no upload.</p>
+</div>
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #C8442F">Protect and automate</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Mask personal data before a file leaves, lock files for one person, and let saved jobs run on a schedule or when a new file lands in a folder.</p>
+</div>
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #4338CA">SQL and databases</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Query your files and databases with SQL, join them, describe every table in a data dictionary and compare two databases.</p>
+</div>
+<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
+<h3 style="font-size: 20px; color: #9D174D">Analyse and report</h3>
+<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Pivot tables, statistics in plain words, customer segments, surveys and a Ghana regions map. Any result becomes a PDF, PowerPoint or web report.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Convert Documents" style="background: #FFFFFF; border-top: 1px solid #DFE8E6; border-bottom: 1px solid #DFE8E6; padding: 80px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<h2 style="font-size: 34px; font-weight: 800; letter-spacing: -0.01em">The PDF tools you use online, without sending a single file out.</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; color: #4A615E">Bank statements, contracts and payslips stay on your PC. Drop the files in, pick what you need, and the new file lands beside the old one.</p>
+<ul style="margin: 20px 0 0; padding-left: 20px; line-height: 1.9; color: #2E4542">
+<li>PDF to Word, Excel, PowerPoint, pictures or text</li>
+<li>Word, Excel, PowerPoint and pictures to PDF</li>
+<li>Merge, split, rotate, compress, repair, page numbers</li>
+<li>Sign, watermark, redact, lock and unlock</li>
+<li>Read scanned pages with the reader built into Windows</li>
+</ul>
+</div>
+<div style="flex: 1.4 1 480px; min-width: 0">
+<img src="convert.jpg" alt="The Convert Documents tool with PDF to Word selected" class="reveal" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #DFE8E6; box-shadow: 0 18px 50px rgba(11,79,74,.14)">
+</div>
+</div>
+</section>
+
+<section id="sectors" style="padding: 80px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.01em">Ready-made checks for your sector.</h2>
+<p style="margin: 14px 0 0; font-size: 18px; color: #4A615E; max-width: 680px; line-height: 1.6">Templates know Ghana Card numbers, TINs, GPS addresses, HS codes and container numbers. Each sector has demo data to try first.</p>
+<div class="g3" style="gap: 16px; margin-top: 36px">
+<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Mining</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Workforce lists across sites, expired certificates, community compensation.</p></div>
+<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Energy and utilities</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Customer and meter records that match, billed against paid.</p></div>
+<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Customs and revenue</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Declarations with wrong HS codes, TINs or container numbers flagged row by row.</p></div>
+<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Banks, insurers and MoMo</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Monthly reconciliations, duplicate claims and payments, audit samples.</p></div>
+<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">HR and payroll</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">PAYE and SSNIT checks, ghost workers, payslips and letters for everyone.</p></div>
+<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Health, schools and NGOs</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Spending against budget, beneficiary lists, personal data kept private.</p></div>
+</div>
+</div>
+</section>
+
+<section id="security" style="background: #FFFFFF; border-top: 1px solid #DFE8E6; border-bottom: 1px solid #DFE8E6; padding: 80px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="font-size: 34px; font-weight: 800; letter-spacing: -0.01em">Your IT team will say yes.</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; color: #4A615E">DataClerk makes no network calls except to a database you set up, and an update check you start yourself. We send a one-page security note for your IT team with every pilot.</p>
+</div>
+<div class="g2" style="flex: 1.3 1 440px; min-width: 0; gap: 24px 32px">
+<div><h3 style="font-size: 16px">No cloud, no telemetry</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Files are read and written on the PC or a shared folder you choose.</p></div>
+<div><h3 style="font-size: 16px">Read-only databases</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Only single SELECT queries are allowed. Passwords are protected by Windows.</p></div>
+<div><h3 style="font-size: 16px">Tamper-evident audit log</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">A changed or deleted entry is detected. Team folders keep one log per person.</p></div>
+<div><h3 style="font-size: 16px">Personal data protected</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Mask or code names and IDs, add AES passwords, lock files for one person.</p></div>
+<div><h3 style="font-size: 16px">No admin rights needed</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Installs per user, or for every user by IT. Windows 10 and 11, 64-bit.</p></div>
+<div><h3 style="font-size: 16px">Offline licences</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Signed keys checked on the PC. No licence server to reach.</p></div>
+</div>
+</div>
+</section>
+
+<section id="download" style="background: #FFFFFF; border-top: 1px solid #DFE8E6; border-bottom: 1px solid #DFE8E6; padding: 64px 24px">
+<div style="max-width: 1200px; margin: 0 auto" class="trial">
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 style="font-size: 34px; font-weight: 800; letter-spacing: -0.01em">Download DataClerk</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #4A615E">Version 1.43.0 for Windows 10 and 11 (64-bit), about 117 MB. Installs for you alone without admin rights; every tool is free to use for 14 days. The app tells you when a newer version is out.</p>
+<p style="margin: 10px 0 0; font-size: 15px; color: #4A615E">Windows may say “Windows protected your PC” because DataClerk is new: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+</div>
+<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 16px 26px; border-radius: 12px; font-weight: 700; font-size: 17px">Download for Windows</a>
+</div>
+</section>
+
+<section id="pricing" style="padding: 80px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.01em">Start with a free trial. Pilot it on your real files.</h2>
+<p style="margin: 14px 0 0; font-size: 18px; color: #4A615E; max-width: 680px; line-height: 1.6">Every licence covers every tool. After a trial or licence ends, files still open and checks still run on screen; only saving is paused.</p>
+<div class="trial" style="margin-top: 36px; background: #E7F4F1; border: 1px solid #A7DDD3; border-radius: 16px; padding: 22px 26px">
+<h3 style="font-size: 20px">Free trial</h3>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800">GH₵ 0</p>
+<p style="margin: 0; color: #2E4542; line-height: 1.55; flex: 1 1 260px">14 days, every tool, no key needed.</p>
+<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 12px 20px; border-radius: 10px; font-weight: 600">Download the free trial</a>
+</div>
+<div class="g4" style="gap: 20px; margin-top: 20px">
+<div style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
+<h3 style="font-size: 20px">Pilot</h3>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 350</p>
+<p style="margin: 0; color: #4A615E; line-height: 1.55">30 days for one organisation, up to 5 users, with setup, training and a review.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
+<h3 style="font-size: 20px">Small business</h3>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 450</p>
+<p style="margin: 0; color: #4A615E; line-height: 1.55">A year for 1 user, with updates and support.</p>
+</div>
+<div style="background: #FFFFFF; border: 2px solid #0F766E; border-radius: 16px; padding: 25px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
+<h3 style="font-size: 20px">Annual</h3>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 750</p>
+<p style="margin: 0; color: #4A615E; line-height: 1.55">Per user, per year, for teams, with updates and support. 10% off for 5–19 users, 20% off for 20 or more.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
+<h3 style="font-size: 20px">Perpetual</h3>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 999</p>
+<p style="margin: 0; color: #4A615E; line-height: 1.55">Per user, paid once; keep using your version. Updates and support optional at GH₵ 250 a year.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #0B4F4A; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="font-size: 34px; font-weight: 800">See it on your own files.</h2>
+<p style="margin: 14px 0 0; color: #D5F0EB; font-size: 17px; line-height: 1.6">A 10-minute demo with the files your team handles every month.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px">
+<a class="btn-gold" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20demo" style="padding: 15px 24px; border-radius: 12px; font-weight: 600">Book a demo</a>
+<a class="btn-ghost" href="tel:+233558081323" style="padding: 15px 24px; border-radius: 12px; font-weight: 600">Call 055 808 1323</a>
+</div>
+</div>
+<div style="flex: 0 1 320px; color: #D5F0EB; font-size: 15px; line-height: 1.8">
+<p style="margin: 0; color: #FFFFFF; font-weight: 600">Jeremiah Amponsah</p>
+<p style="margin: 0"><a href="mailto:amponsah.jeremiah@yahoo.com" style="color: #FFD2C6">amponsah.jeremiah@yahoo.com</a></p>
+<p style="margin: 0">Made in Ghana · Version 1.43.0</p>
+<p style="margin: 0"><a href="LICENSE.txt" style="color: #FFD2C6">Licence agreement</a> · <a href="PRIVACY.txt" style="color: #FFD2C6">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt" style="color: #FFD2C6">Notices</a></p>
+</div>
+</div>
+<div class="accent-line"></div>
+</footer>
+
+</div>
+</body>
+</html>

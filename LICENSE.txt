@@ -1,0 +1,113 @@
+﻿DATACLERK – END-USER LICENCE AGREEMENT
+
+Version 1.0 – December 2026
+
+This agreement is between you (the person or organisation installing or
+using DataClerk) and Jeremiah Amponsah, Ghana ("we", "us"), who makes and
+licenses DataClerk ("the software", formerly called DataCompare Pro). By
+installing or using the software you accept this agreement. If you do not
+accept it, do not install or use the software.
+
+1. THE LICENCE
+
+1.1 Trial. You may use the software free of charge for 14 days from the
+    first time it is started on a computer, to try it out.
+
+1.2 Licence key. After the trial you need a licence key from us. A key
+    states the organisation it is issued to, the number of seats (computers
+    or users) and, where it applies, an end date. You may use the software
+    only within what your key states.
+
+1.3 After a trial or licence ends, the software stays in view-only mode:
+    you can open files and see results on screen, but saving, exporting,
+    sending emails and running jobs stop until a valid key is entered.
+
+1.4 We grant you a non-exclusive, non-transferable licence. The software is
+    licensed, not sold. We keep all rights not expressly granted to you.
+
+2. WHAT YOU MAY NOT DO
+
+You may not:
+  (a) share, sell, rent or lend the software or your licence key to anyone
+      outside the organisation the key is issued to;
+  (b) use the software on more computers or by more users than your key
+      allows;
+  (c) remove, bypass or tamper with the licence checks, the audit log or
+      notices in the software;
+  (d) copy, change, decompile or reverse-engineer the software, except where
+      the law expressly allows it despite this limit.
+
+3. YOUR DATA
+
+3.1 The software works on your own computer. It does not send your files or
+    their contents to us or to anyone else. See the Privacy Note.
+
+3.2 You are responsible for the data you use with the software, for having
+    the right to use it, and for keeping your own backups.
+
+3.3 Original files are never changed by the software: results are saved as
+    new files. You remain responsible for checking results before you rely
+    on them.
+
+4. CHECKS, CALCULATIONS AND EMAILS
+
+4.1 Results such as quality scores, matches, reconciliations, PAYE and
+    SSNIT figures, forecasts and audit samples are aids to your own work.
+    They are not accounting, tax, legal or audit advice. Tax and social
+    security rates change: check the rates in the software against the
+    current rules of the Ghana Revenue Authority and SSNIT before you rely on
+    them. Your payroll officer, accountant or tax adviser has the final word.
+
+4.2 When you use the email feature, the software sends emails through the
+    email account or Outlook installation you choose, to the addresses in
+    your file. You are responsible for the addresses, the content and for
+    having the right to send each email. Emails cannot be recalled once
+    sent.
+
+5. UPDATES AND SUPPORT
+
+5.1 If you allow it, the software reads a small version note from the
+    DataClerk website once a week to tell you about new versions. You can
+    switch this off at any time in Help.
+
+5.2 Support, updates and their duration are as agreed with you when you
+    obtain your licence key.
+
+6. NO WARRANTY
+
+The software is provided "as is". To the fullest extent the law allows, we
+give no warranty, express or implied, including any warranty that the
+software is free of errors, that it will work without interruption, or that
+it is fit for a particular purpose. Nothing in this agreement excludes rights
+you have under laws that cannot be excluded.
+
+7. LIMIT OF LIABILITY
+
+To the fullest extent the law allows:
+  (a) we are not liable for any indirect or consequential loss, or for loss
+      of data, profit, business or reputation, arising from the use of or
+      inability to use the software; and
+  (b) our total liability to you for all claims is limited to the amount
+      you paid us for the licence in the 12 months before the claim arose,
+      or GH₵ 1,000 if you paid nothing.
+
+8. ENDING THE LICENCE
+
+This licence ends automatically if you break this agreement. When it ends
+you must stop using the software, except in view-only mode where your key
+was valid. Sections 3, 4, 6, 7 and 9 continue after the licence ends.
+
+9. GENERAL
+
+9.1 This agreement is governed by the laws of the Republic of Ghana, and
+    the courts of Ghana have jurisdiction over any dispute.
+
+9.2 The software includes open-source components under their own licences;
+    see THIRD-PARTY-NOTICES.txt. Nothing in this agreement limits your
+    rights under those licences.
+
+9.3 If any part of this agreement cannot be enforced, the rest stays in
+    force. A written licence contract signed with us takes priority over
+    this agreement where the two differ.
+
+Contact: Jeremiah Amponsah – amponsah.jeremiah@yahoo.com – +233 55 808 1323

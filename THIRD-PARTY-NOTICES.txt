@@ -1,0 +1,44 @@
+﻿DATACLERK – THIRD-PARTY NOTICES
+
+DataClerk includes the open-source components below. Each is used under its
+own licence, whose full text is included with the component in the app
+folder (the "_internal" folder) or at the address given. Nothing in the
+DataClerk licence agreement limits your rights under these licences.
+
+Component                    Licence                     Home page
+---------------------------  --------------------------  --------------------------------------------
+Python                       PSF License                 https://www.python.org
+Qt for Python (PySide6), Qt  LGPL v3                     https://www.qt.io/qt-for-python
+pandas                       BSD 3-Clause                https://pandas.pydata.org
+NumPy                        BSD 3-Clause                https://numpy.org
+openpyxl                     MIT                         https://foss.heptapod.net/openpyxl/openpyxl
+xlrd                         BSD                         https://github.com/python-excel/xlrd
+RapidFuzz                    MIT                         https://github.com/rapidfuzz/RapidFuzz
+DuckDB                       MIT                         https://duckdb.org
+pyreadstat (ReadStat)        Apache 2.0 (ReadStat: MIT)  https://github.com/Roche/pyreadstat
+narwhals                     MIT                         https://github.com/narwhals-dev/narwhals
+msoffcrypto-tool             MIT                         https://github.com/nolze/msoffcrypto-tool
+cryptography                 Apache 2.0 / BSD            https://cryptography.io
+python-calamine              MIT                         https://github.com/dimastbk/python-calamine
+pyodbc                       MIT                         https://github.com/mkleehammer/pyodbc
+pdfplumber / pdfminer.six    MIT                         https://github.com/jsvine/pdfplumber
+pypdf                        BSD 3-Clause                https://github.com/py-pdf/pypdf
+Pillow                       MIT-CMU (HPND)              https://python-pillow.org
+python-docx                  MIT                         https://github.com/python-openxml/python-docx
+python-pptx                  MIT                         https://github.com/scanny/python-pptx
+ReportLab                    BSD                         https://www.reportlab.com
+pypdfium2 / PDFium           Apache 2.0 / BSD            https://github.com/pypdfium2-team/pypdfium2
+Python-Markdown              BSD 3-Clause                https://python-markdown.github.io
+pywinrt (winrt-*)            MIT                         https://github.com/pywinrt/pywinrt
+pyzipper                     MIT                         https://github.com/danifus/pyzipper
+py7zr                        LGPL v2.1 or later          https://github.com/miurahr/py7zr
+pywin32                      PSF License                 https://github.com/mhammond/pywin32
+Plus Jakarta Sans (font)     SIL Open Font License 1.1   https://fonts.google.com/specimen/Plus+Jakarta+Sans
+Dancing Script (font)        SIL Open Font License 1.1   https://fonts.google.com/specimen/Dancing+Script
+
+LGPL components (Qt / PySide6 and py7zr) are kept as separate, replaceable
+files in the app folder, as their licences require. Their source code is
+available from the home pages above.
+
+The photos on the home screen and in the demo window were made for
+DataClerk; see assets/photos/CREDITS.txt.
