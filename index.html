@@ -4,267 +4,570 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataClerk – your office clerk for data and documents</title>
-<meta name="description" content="DataClerk checks, cleans, reconciles, converts and reports on Excel, CSV, PDF and database data, entirely on your own Windows computer. Made in Ghana.">
+<meta name="description" content="DataClerk checks, cleans, reconciles, converts, emails and reports on Excel, CSV, PDF and database data, entirely on your own Windows computer. Made in Ghana.">
+<meta property="og:title" content="DataClerk – your office clerk for data and documents">
+<meta property="og:description" content="Bank reconciliations, payroll checks, PDF tools and audit tests on your own PC. Made in Ghana. 14-day free trial.">
+<meta property="og:image" content="https://dev-amponsah.github.io/dataclerk/home.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F8F7}
-a{color:#0F766E}a:hover{color:#0B5F58}
-h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;margin:0}
-.accent-line{height:4px;background:linear-gradient(90deg,#14B8A6,#FF7A5C,#14B8A6);background-size:200% 100%;animation:flow 6s linear infinite}
-@keyframes flow{to{background-position:200% 0}}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}
-.rotator{display:block;height:1.12em;overflow:hidden;color:#FFB9A8}.rotator>span{display:block;animation:words 12.5s cubic-bezier(.75,0,.25,1) infinite}.rotator>span>span{display:block;height:1.12em;white-space:nowrap}
-@keyframes words{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-1.12em)}40%,56%{transform:translateY(-2.24em)}60%,76%{transform:translateY(-3.36em)}80%,96%{transform:translateY(-4.48em)}100%{transform:translateY(-5.6em)}}
+:root{
+  --deep:#0B4F4A;--teal:#0F766E;--teal-2:#14A08F;--mint:#E7F4F1;--mint-line:#A7DDD3;
+  --coral:#FF7A5C;--coral-ink:#3D0F05;--gold:#F5B84A;--red:#C8442F;--green:#12865B;
+  --ink:#132826;--body:#2E4542;--muted:#4A615E;--line:#DFE8E6;--page:#F4F8F7;--white:#FFFFFF;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif;--text:Inter,system-ui,sans-serif;
+  --wrap:1200px;--r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--teal)}a:hover{color:#0B5F58}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.section.white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.h2{font-size:clamp(30px,3.6vw,42px);font-weight:800;max-width:760px}
+.lead{margin-top:16px;font-size:18px;color:var(--muted);max-width:680px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#FFFFFF;color:#132826;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;box-shadow:0 14px 34px rgba(4,40,37,.35);animation:rise .9s cubic-bezier(.2,.7,.2,1) both,bob 5s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.btn-gold{position:relative;overflow:hidden}.btn-gold::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%);animation:shine 5s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,62%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
-.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,79,74,.14)}
-.g2,.g3,.g3s,.g4{display:grid}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3,.g3s{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.g3s{grid-template-columns:1fr}}
-@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
-.trial{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
-.plan-btn{display:block;margin-top:auto;padding:12px 16px;border:1px solid #0F766E;border-radius:10px;color:#0F766E;font-weight:600;text-align:center;text-decoration:none}
-.plan-btn:hover{background:#0F766E;color:#FFFFFF}
-@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
-.btn-gold{background:#FF7A5C;color:#3D0F05;text-decoration:none}
-.btn-gold:hover{background:#FF8E74;color:#3D0F05}
-.btn-ghost{color:#FFFFFF;text-decoration:none;border:1px solid rgba(255,255,255,.45)}
-.btn-ghost:hover{background:rgba(255,255,255,.10);color:#FFFFFF}
-.navlink{color:#D5F0EB;text-decoration:none}
-.navlink:hover{color:#FFFFFF}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
 
-html{scroll-behavior:smooth}img{max-width:100%}</style>
+/* kente-inspired woven band: the one Ghanaian signature, used at the top and bottom */
+.kente{height:8px;background:
+  repeating-linear-gradient(90deg,var(--gold) 0 26px,var(--deep) 26px 30px,var(--green) 30px 52px,var(--deep) 52px 56px,var(--coral) 56px 78px,var(--deep) 78px 82px,var(--teal-2) 82px 104px,var(--deep) 104px 108px);
+  background-size:216px 100%;animation:weave 18s linear infinite}
+.kente.thin{height:5px}
+@keyframes weave{to{background-position:216px 0}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-coral{background:var(--coral);color:var(--coral-ink);box-shadow:0 10px 24px rgba(255,122,92,.35);position:relative;overflow:hidden}
+.btn-coral:hover{background:#FF8E74;color:var(--coral-ink)}
+.btn-coral::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,64%{transform:translateX(-130%)}84%,100%{transform:translateX(130%)}}
+.btn-ghost{color:var(--white);border:1px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:var(--white)}
+.btn-line{color:var(--teal);border:1px solid var(--teal);background:var(--white)}
+.btn-line:hover{background:var(--teal);color:var(--white)}
+.btn-sm{padding:10px 16px;font-size:15px;border-radius:10px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(11,79,74,.96);backdrop-filter:saturate(1.4) blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font-family:var(--head);font-weight:800;font-size:22px}
+.brand:hover{color:var(--white)}
+.links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+.links a.nl{color:#D5F0EB;text-decoration:none;position:relative}
+.links a.nl::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--coral);transform:scaleX(0);transition:transform .25s ease}
+.links a.nl:hover{color:var(--white)}.links a.nl:hover::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:var(--white);border-radius:10px;padding:8px 12px;font:600 15px var(--text);cursor:pointer}
+@media (max-width:960px){
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;left:0;right:0;top:72px;background:var(--deep);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
+  .links.open{display:flex}
+  .links a.nl{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .links .btn{margin-top:14px}
+}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(20,160,143,.55),transparent 60%),linear-gradient(140deg,#083E3A 0%,var(--deep) 40%,var(--teal) 100%);color:var(--white);padding:72px 0 0;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 75%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:48px;align-items:end;position:relative}
+.hero-copy{padding-bottom:72px;align-self:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#E9FBF7;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;text-decoration:none}
+.pill b{white-space:nowrap;background:var(--coral);color:var(--coral-ink);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.pill:hover{background:rgba(255,255,255,.16);color:var(--white)}
+.hero h1{margin-top:22px;font-size:clamp(38px,4.3vw,54px);font-weight:800;line-height:1.06}
+.rotator{display:block;height:1.12em;overflow:hidden;color:#FFB9A8}
+.rotator>span{display:block;animation:words 15s cubic-bezier(.75,0,.25,1) infinite}
+.rotator>span>span{display:block;height:1.12em;white-space:nowrap}
+@keyframes words{0%,14%{transform:translateY(0)}17%,31%{transform:translateY(-1.12em)}34%,48%{transform:translateY(-2.24em)}51%,65%{transform:translateY(-3.36em)}68%,82%{transform:translateY(-4.48em)}85%,97%{transform:translateY(-5.6em)}100%{transform:translateY(-6.72em)}}
+.hero-sub{margin-top:22px;font-size:19px;color:#D5F0EB;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:14px;color:#B9E3DB}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{flex:none}
+.shot{position:relative}
+.frame{border-radius:16px 16px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.2);border-bottom:0;box-shadow:0 -12px 60px rgba(0,0,0,.4);background:#0B4F4A}
+.frame-bar{display:flex;gap:7px;padding:11px 14px;background:rgba(255,255,255,.08)}
+.frame-bar i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.35)}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:var(--white);color:var(--ink);border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;box-shadow:0 16px 36px rgba(4,40,37,.35);animation:pop .8s cubic-bezier(.2,.8,.2,1.2) both,bob 5s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.c1{top:56px;left:-28px;animation-delay:1s,2s}
+.c2{top:170px;right:-14px;animation-delay:1.3s,3.1s}
+.c3{bottom:44px;left:22px;animation-delay:1.6s,2.6s}
+@media (max-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:0}.hero-copy{padding-bottom:48px}.c1{left:8px}.c2{right:8px}}
+@media (max-width:560px){.chip{display:none}}
+
+/* entrance */
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.2s}.d3{animation-delay:.35s}.d4{animation-delay:.5s}.d5{animation-delay:.65s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* promise strip */
+.promises{background:var(--white);border-bottom:1px solid var(--line)}
+.promises .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:30px;padding-bottom:30px}
+.promise{display:flex;gap:14px;align-items:flex-start}
+.promise .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--mint);display:grid;place-items:center}
+.promise h3{font-size:17px}.promise p{margin-top:4px;color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:860px){.promises .wrap{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;counter-reset:s;position:relative}
+.steps::before{content:'';position:absolute;top:27px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--mint-line) 0 10px,transparent 10px 18px)}
+.step{position:relative;text-align:center;padding:0 12px}
+.step .num{width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--teal);color:var(--white);font:800 22px var(--head);display:grid;place-items:center;box-shadow:0 0 0 8px var(--page)}
+.step h3{margin-top:22px;font-size:20px}
+.step p{margin-top:8px;color:var(--muted);max-width:320px;margin-left:auto;margin-right:auto}
+@media (max-width:820px){.steps{grid-template-columns:1fr;gap:36px}.steps::before{display:none}}
+
+/* live demo */
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+@media (max-width:980px){.demo{grid-template-columns:minmax(0,1fr)}}
+.demo-list{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.demo-list li{display:flex;gap:12px;color:var(--body)}
+.demo-list li::before{content:'';flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='%230F766E' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.rec{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(11,79,74,.14);overflow:hidden}
+.rec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.rec-head h3{font-size:17px}
+.rec-head p{font-size:13px;color:var(--muted)}
+.replay{border:1px solid var(--line);background:var(--white);border-radius:10px;padding:8px 12px;font:600 14px var(--text);color:var(--teal);cursor:pointer}
+.replay:hover{border-color:var(--teal)}
+.rec table{width:100%;border-collapse:collapse;font-size:14.5px}
+.rec th{text-align:left;font-weight:600;color:var(--muted);font-size:12.5px;padding:10px 22px;background:#F7FAF9;border-bottom:1px solid var(--line)}
+.rec td{padding:12px 22px;border-bottom:1px solid #EEF3F2;transition:background .5s ease}
+.rec td:first-child,.rec th{white-space:nowrap}
+.rec td.amt,.rec th.amt{text-align:right;font-variant-numeric:tabular-nums}
+.rec tr.on td{background:#EFFAF6}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#EEF3F2;color:var(--muted);transition:all .4s ease;white-space:nowrap}
+tr.on .tag{background:#D7F3E7;color:var(--green)}
+tr.flag .tag{background:#FFE7E0;color:var(--red)}
+tr.flag td{background:#FFF6F3}
+.rec-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:var(--deep);color:var(--white)}
+.rec-foot span{font-size:14px;color:#B9E3DB}
+.diff{font:800 26px var(--head);font-variant-numeric:tabular-nums}
+.diff.zero{color:#7CF0C6}
+@media (max-width:560px){.rec td,.rec th{padding-left:12px;padding-right:12px}.hide-sm{display:none}}
+
+/* tools tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--body);border-radius:999px;padding:10px 18px;font:600 15px var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s ease}
+.tab i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tab:hover{border-color:var(--c)}
+.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:var(--white)}
+.tab[aria-selected="true"] i{background:var(--white)}
+.panel{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:36px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;border-top:5px solid var(--c);animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h3{font-size:28px;color:var(--c)}
+.panel .say{margin-top:12px;color:var(--body);font-size:17px}
+.panel .eg{margin-top:20px;background:var(--page);border-radius:12px;padding:16px 18px;font-size:15px;color:var(--body)}
+.panel .eg b{display:block;font-family:var(--head);color:var(--ink);margin-bottom:4px}
+.tool-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool-list li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:transform .2s ease,border-color .2s ease}
+.tool-list li:hover{transform:translateY(-3px);border-color:var(--c)}
+.tool-list b{display:block;font-family:var(--head);font-size:15.5px}
+.tool-list span{font-size:14px;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+[hidden]{display:none!important}
+@media (max-width:900px){.panel{grid-template-columns:1fr;padding:26px}}
+@media (max-width:520px){.tool-list{grid-template-columns:1fr}}
+
+/* feature rows */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.feature.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.feature.flip .feature-copy{order:2}
+@media (max-width:960px){.feature,.feature.flip{grid-template-columns:minmax(0,1fr);gap:36px}.feature.flip .feature-copy{order:0}}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--coral-ink);background:#FFE4DC;border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.feature-copy p.lead{font-size:17px}
+.ticks{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:30px;color:var(--body)}
+.ticks li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:6px;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='%230F766E' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+.pic{border-radius:16px;border:1px solid var(--line);box-shadow:0 22px 56px rgba(11,79,74,.16);background:var(--white)}
+.email-stage{position:relative;background:linear-gradient(150deg,var(--mint),#FFF1EC);border-radius:22px;padding:36px}
+.email-stage .pic{margin:0 auto;max-width:min(620px,100%);height:auto}
+@media (max-width:560px){.email-stage{padding:22px 14px}}
+.fly{position:absolute;right:18px;top:14px;width:58px;height:58px;border-radius:16px;background:var(--coral);display:grid;place-items:center;box-shadow:0 12px 28px rgba(255,122,92,.45);animation:fly 4s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-12px) rotate(-6deg)}}
+
+/* sectors */
+.sectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.sector{background:var(--deep);color:var(--white);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.sector::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,var(--green) 18px 36px,var(--coral) 36px 54px);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.sector:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(11,79,74,.28)}
+.sector:hover::after{transform:scaleX(1)}
+.sector .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.sector h3{margin-top:18px;font-size:19px}
+.sector p{margin-top:8px;color:#D5F0EB;font-size:15px;line-height:1.55}
+@media (max-width:1000px){.sectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.sectors{grid-template-columns:1fr}}
+
+/* IT */
+.it{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.it-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}
+.it-grid h3{font-size:16.5px;display:flex;align-items:center;gap:10px}
+.it-grid h3::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--coral);flex:none}
+.it-grid p{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:900px){.it{grid-template-columns:1fr;gap:32px}}
+@media (max-width:560px){.it-grid{grid-template-columns:1fr}}
+
+/* pricing */
+.trial-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:40px;background:var(--mint);border:1px solid var(--mint-line);border-radius:18px;padding:22px 26px}
+.trial-bar h3{font-size:20px}
+.trial-bar .price{font:800 26px var(--head)}
+.trial-bar p.t{flex:1 1 260px;color:var(--body)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.plan:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(11,79,74,.14)}
+.plan.best{border:2px solid var(--teal)}
+.plan .badge{position:absolute;top:-13px;left:24px;background:var(--teal);color:var(--white);font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 12px}
+.plan h3{font-size:20px}
+.plan .price{font:800 32px var(--head)}
+.plan .price small{display:block;margin-top:2px;font:500 14px var(--text);color:var(--muted)}
+.plan p.d{color:var(--muted);line-height:1.55}
+.plan .btn{margin-top:auto}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.plans{grid-template-columns:1fr}}
+
+/* download + faq */
+.download{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+@media (max-width:920px){.download{grid-template-columns:1fr}}
+.dl-card{background:var(--deep);color:var(--white);border-radius:22px;padding:36px;position:relative;overflow:hidden}
+.dl-card::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(20,160,143,.6),transparent 70%)}
+.dl-card h2{font-size:32px;font-weight:800;position:relative}
+.dl-card p{margin-top:12px;color:#D5F0EB;position:relative}
+.dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative}
+.dl-meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.dl-card .btn{margin-top:26px;position:relative}
+.dl-note{margin-top:18px;font-size:14px;color:#B9E3DB;position:relative}
+.faq h3{font-size:22px;margin-bottom:12px}
+details{background:var(--white);border:1px solid var(--line);border-radius:14px;margin-top:10px;transition:border-color .2s ease}
+details[open]{border-color:var(--mint-line)}
+summary{cursor:pointer;list-style:none;padding:16px 50px 16px 20px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:20px;top:50%;transform:translateY(-50%);font:600 22px var(--head);color:var(--teal);transition:transform .25s ease}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 20px 18px;color:var(--muted)}
+
+/* footer */
+.foot{background:var(--deep);color:var(--white)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;padding-top:72px;padding-bottom:48px;align-items:end}
+.foot h2{font-size:clamp(30px,3.4vw,40px);font-weight:800}
+.foot p{color:#D5F0EB}
+.foot-links{font-size:15px;line-height:1.9;color:#D5F0EB}
+.foot-links a{color:#FFD2C6}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #132826; background: #F4F8F7; min-height: 100vh">
+<script>document.documentElement.classList.add('js')</script>
 
-<header style="background: #0B4F4A">
-<div class="accent-line"></div>
-<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
-<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0F766E"/><rect x="9" y="8" width="13" height="17" rx="3" fill="#99F6E4"/><rect x="13" y="11" width="14" height="18" rx="3" fill="#FFFFFF"/><rect x="16" y="15" width="8" height="2" rx="1" fill="#CCFBF1"/><rect x="16" y="19" width="8" height="2" rx="1" fill="#CCFBF1"/><circle cx="27" cy="27" r="6" fill="#FF7A5C"/><path d="M24.5 27l1.8 1.8 3.4-3.6" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">DataClerk</span>
-</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<a class="navlink" href="#tools">Tools</a>
-<a class="navlink" href="#sectors">Sectors</a>
-<a class="navlink" href="#security">For IT</a>
-<a class="navlink" href="#pricing">Licences</a>
-<a class="navlink" href="#download">Download</a>
-<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 11px 18px; border-radius: 10px; font-weight: 600">Download the free trial</a>
+<header class="top">
+<div class="kente thin" aria-hidden="true"></div>
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="#top">
+<svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0F766E"/><rect x="9" y="8" width="13" height="17" rx="3" fill="#99F6E4"/><rect x="13" y="11" width="14" height="18" rx="3" fill="#FFFFFF"/><rect x="16" y="15" width="8" height="2" rx="1" fill="#CCFBF1"/><rect x="16" y="19" width="8" height="2" rx="1" fill="#CCFBF1"/><circle cx="27" cy="27" r="6" fill="#FF7A5C"/><path d="M24.5 27l1.8 1.8 3.4-3.6" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+DataClerk</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links">
+<a class="nl" href="#how">How it works</a>
+<a class="nl" href="#tools">Tools</a>
+<a class="nl" href="#sectors">Sectors</a>
+<a class="nl" href="#security">For IT</a>
+<a class="nl" href="#pricing">Licences</a>
+<a class="btn btn-coral btn-sm" href="#download">Download free trial</a>
 </div>
 </nav>
 </header>
 
-<section id="top" style="background: linear-gradient(135deg, #0B4F4A 0%, #0F766E 55%, #14A08F 100%); color: #FFFFFF; padding: 56px 24px 0">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0; padding-bottom: 56px">
-<p class="rise d1" style="margin: 0 0 16px; color: #FFD2C6; font-weight: 600; font-size: 15px">For finance, audit, HR and operations teams in Ghana</p>
-<h1 class="rise d2" style="font-size: clamp(38px, 5vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em">Your office clerk for <span class="sr-only">data and documents.</span><span class="rotator" aria-hidden="true"><span><span>bank statements.</span><span>payroll.</span><span>spreadsheets.</span><span>PDFs.</span><span>audits.</span><span>bank statements.</span></span></span></h1>
-<p class="rise d3" style="margin: 22px 0 0; font-size: 19px; line-height: 1.6; color: #D5F0EB; max-width: 560px">DataClerk checks, cleans, reconciles, converts and reports on your Excel, CSV and PDF files, entirely on your own computer. No internet, no cloud, and your original files are never changed.</p>
-<div class="rise d4" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
-<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 15px 24px; border-radius: 12px; font-weight: 600; font-size: 16px">Download the 14-day free trial</a>
-<a class="btn-ghost" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20demo" style="padding: 15px 24px; border-radius: 12px; font-weight: 600; font-size: 16px">Book a 10-minute demo</a>
+<main id="top">
+
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<a class="pill rise d1" href="#email"><b>New 1.45</b> Email any result straight from DataClerk</a>
+<h1 class="rise d2">Your office clerk for <span class="sr-only">data and documents.</span><span class="rotator" aria-hidden="true"><span><span>bank statements.</span><span>payroll.</span><span>spreadsheets.</span><span>PDFs.</span><span>audits.</span><span>mobile money.</span><span>bank statements.</span></span></span></h1>
+<p class="hero-sub rise d3">DataClerk checks, cleans, reconciles, converts and reports on your Excel, CSV and PDF files, all on your own computer. Your files stay in the office, and your originals are never changed.</p>
+<div class="hero-cta rise d4">
+<a class="btn btn-coral" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe">Download the 14-day free trial</a>
+<a class="btn btn-ghost" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20demo">Book a 10-minute demo</a>
 </div>
-<p class="rise d5" style="margin: 20px 0 0; font-size: 14px; color: #B9E3DB">Windows 10 and 11 · installs without admin rights</p>
+<div class="facts rise d5">
+<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CF0C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Windows 10 and 11</span>
+<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CF0C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No admin rights needed</span>
+<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CF0C6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Every tool in the trial</span>
 </div>
-<div class="rise d3" style="flex: 1.25 1 480px; min-width: 0; align-self: flex-end; position: relative">
-<div class="chip" style="top: 34px; left: 16px; animation-delay: 1.1s, 2s"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12865B"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Reconciled · difference 0.00</div>
-<div class="chip" style="top: 150px; right: 14px; animation-delay: 1.4s, 3.2s"><span style="display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: #0F766E; color: #FFFFFF; font-size: 13px; font-weight: 800">A</span>Quality score A</div>
-<div class="chip" style="bottom: 40px; left: 46px; animation-delay: 1.7s, 2.6s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8442F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Payslips ready · one PDF each</div>
-<div style="border-radius: 14px 14px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.18); border-bottom: 0; box-shadow: 0 -10px 50px rgba(0,0,0,.35)">
-<img src="home.jpg" alt="DataClerk home screen with the tools grouped by job" style="display: block; width: 100%; height: auto">
+</div>
+<div class="shot rise d3">
+<div class="chip c1"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12865B"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reconciled<small>difference GH₵ 0.00</small></span></div>
+<div class="chip c2"><span style="display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0F766E;color:#fff;font:800 14px var(--head)">A</span><span>Quality score A<small>2 problems fixed</small></span></div>
+<div class="chip c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8442F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>40 payslips emailed<small>one to each worker</small></span></div>
+<div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<img src="home.jpg" alt="DataClerk home screen with the What do you want to do? box and the tools grouped by job" width="1440" height="900">
 </div>
 </div>
 </div>
 </section>
 
-<section aria-label="Three promises" style="background: #FFFFFF; border-bottom: 1px solid #DFE8E6">
-<div class="g3s" style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; gap: 24px">
-<div style="display: flex; gap: 14px; align-items: flex-start">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-<div><h3 style="font-size: 17px">Stays on your computer</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">No uploads, no cloud, no AI service. Client and staff data never leave the office.</p></div>
+<section class="promises" aria-label="Three promises">
+<div class="wrap">
+<div class="promise"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><h3>Stays on your computer</h3><p>No uploads, no cloud, no AI service. Client and staff data never leave the office.</p></div></div>
+<div class="promise"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></div><div><h3>Originals never changed</h3><p>Every result is a new file. Your spreadsheets and statements stay exactly as they were.</p></div></div>
+<div class="promise"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>Every file on record</h3><p>A tamper-evident audit log fingerprints each file DataClerk makes, ready for your auditors.</p></div></div>
 </div>
-<div style="display: flex; gap: 14px; align-items: flex-start">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg>
-<div><h3 style="font-size: 17px">Originals never changed</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Every result is a new file. Your source spreadsheets and statements stay exactly as they were.</p></div>
-</div>
-<div style="display: flex; gap: 14px; align-items: flex-start">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-<div><h3 style="font-size: 17px">Every file on record</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">A tamper-evident audit log fingerprints each file DataClerk makes, ready for your auditors.</p></div>
+</section>
+
+<section class="section" id="how">
+<div class="wrap">
+<h2 class="h2 reveal">No training course. Three steps, in plain words.</h2>
+<p class="lead reveal">Type what you need, like “find people listed twice” or “turn a PDF into Excel”, and DataClerk opens the right tool. Not sure yet? Every tool has an example file to try first.</p>
+<div class="steps">
+<div class="step reveal"><div class="num">1</div><h3>Pick your file</h3><p>Drag in an Excel, CSV or PDF file, a bank statement or a database table.</p></div>
+<div class="step reveal"><div class="num">2</div><h3>Say what you want</h3><p>Choose a tool, or type the job in your own words. DataClerk guesses the columns for you.</p></div>
+<div class="step reveal"><div class="num">3</div><h3>Get a report to sign</h3><p>Save it as Excel or PDF, email it, and DataClerk suggests what to do next.</p></div>
 </div>
 </div>
 </section>
 
-<section id="tools" style="padding: 80px 24px">
-<div style="max-width: 1200px; margin: 0 auto">
-<h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.01em; max-width: 720px">The monthly jobs that eat your week, done in minutes.</h2>
-<p style="margin: 14px 0 0; font-size: 18px; color: #4A615E; max-width: 680px; line-height: 1.6">More than 40 tools, grouped by the work you already do. Each one starts with a file and ends with a report you can sign.</p>
-<div class="g4" style="gap: 20px; margin-top: 40px">
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #0F766E">Check and clean</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Score a file A to D and list every problem. Fix names, phones, dates and IDs. Find duplicate people and accounts, even with different spellings.</p>
+<section class="section white" aria-labelledby="demo-title">
+<div class="wrap demo">
+<div class="reveal">
+<span class="eyebrow">Watch it work</span>
+<h2 class="h2" id="demo-title">A month-end bank reconciliation, done before your tea gets cold.</h2>
+<p class="lead">Open the cash book and the bank statement, even the PDF the bank emails you, or an MTN, Telecel or AT wallet. DataClerk matches the lines and explains every difference.</p>
+<ul class="demo-list">
+<li>Matches by reference, amount and date, and groups split deposits</li>
+<li>Lists unpresented cheques, lodgements in transit and bank charges</li>
+<li>Carries open items to next month and flags stale cheques</li>
+</ul>
 </div>
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #12865B">Reconcile</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Bank reconciliation from Excel or the PDF statement the bank emails you, MTN, Telecel and AT mobile money, open items carried to next month.</p>
-</div>
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #B4500A">Payroll and budgets</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Check PAYE and SSNIT against GRA rates, make a payslip PDF for every worker, compare spending with the budget and forecast the coming months.</p>
-</div>
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #7A2DD6">Audit</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Missing and repeated invoice numbers, ageing, audit samples you can repeat, Benford's Law, and a monthly findings report with charts.</p>
-</div>
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #0E7490">Documents</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">PDF to Word or Excel, merge, split, compress, sign, add page numbers and read scanned pages. 35 tools, no Word and no upload.</p>
-</div>
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #C8442F">Protect and automate</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Mask personal data before a file leaves, lock files for one person, and let saved jobs run on a schedule or when a new file lands in a folder.</p>
-</div>
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #4338CA">SQL and databases</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Query your files and databases with SQL, join them, describe every table in a data dictionary and compare two databases.</p>
-</div>
-<div class="lift reveal" style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px">
-<h3 style="font-size: 20px; color: #9D174D">Analyse and report</h3>
-<p style="margin: 10px 0 0; line-height: 1.6; color: #2E4542">Pivot tables, statistics in plain words, customer segments, surveys and a Ghana regions map. Any result becomes a PDF, PowerPoint or web report.</p>
-</div>
+<div class="rec reveal" id="rec">
+<div class="rec-head"><div><h3>November · Current account</h3><p>Cash book against bank statement</p></div><button class="replay" type="button" id="replay">Play again</button></div>
+<table>
+<thead><tr><th class="hide-sm">Date</th><th>Description</th><th class="amt">Amount (GH₵)</th><th>Result</th></tr></thead>
+<tbody>
+<tr data-r="Matched"><td class="hide-sm">03 Nov</td><td>Receipt – Asante Traders</td><td class="amt">12,450.00</td><td><span class="tag">Checking…</span></td></tr>
+<tr data-r="Matched"><td class="hide-sm">07 Nov</td><td>Chq 001842 – Volta Supplies</td><td class="amt">−3,200.00</td><td><span class="tag">Checking…</span></td></tr>
+<tr data-r="Matched"><td class="hide-sm">12 Nov</td><td>MoMo collection</td><td class="amt">2,815.50</td><td><span class="tag">Checking…</span></td></tr>
+<tr data-r="Unpresented" data-f="1"><td class="hide-sm">27 Nov</td><td>Chq 001851 – Kumasi Hardware</td><td class="amt">−1,940.00</td><td><span class="tag">Checking…</span></td></tr>
+<tr data-r="Bank charge" data-f="1"><td class="hide-sm">30 Nov</td><td>SMS alert fee</td><td class="amt">−12.00</td><td><span class="tag">Checking…</span></td></tr>
+</tbody>
+</table>
+<div class="rec-foot"><span>Unexplained difference</span><span class="diff" id="diff" aria-live="polite">1,952.00</span></div>
 </div>
 </div>
 </section>
 
-<section aria-label="Convert Documents" style="background: #FFFFFF; border-top: 1px solid #DFE8E6; border-bottom: 1px solid #DFE8E6; padding: 80px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 360px; min-width: 0">
-<h2 style="font-size: 34px; font-weight: 800; letter-spacing: -0.01em">The PDF tools you use online, without sending a single file out.</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; color: #4A615E">Bank statements, contracts and payslips stay on your PC. Drop the files in, pick what you need, and the new file lands beside the old one.</p>
-<ul style="margin: 20px 0 0; padding-left: 20px; line-height: 1.9; color: #2E4542">
+<section class="section" id="tools">
+<div class="wrap">
+<h2 class="h2 reveal">The monthly jobs that eat your week, done in minutes.</h2>
+<p class="lead reveal">More than 40 tools, grouped by the work you already do. Choose a job to see what is inside.</p>
+<div class="tabs" role="tablist" aria-label="Tool groups" id="tabs"></div>
+<div id="panels"></div>
+</div>
+</section>
+
+<section class="section white" id="email">
+<div class="wrap feature flip">
+<div class="feature-copy reveal">
+<span class="eyebrow">New in 1.45</span>
+<h2 class="h2">Send it from where you made it.</h2>
+<p class="lead">Every “saved” message now has an <b>Email It…</b> button. Reports, cleaned copies, locked files and PDFs go straight to your manager, auditor or client, without opening Outlook.</p>
+<ul class="ticks">
+<li>Sign in with Microsoft for Outlook.com, Hotmail and Microsoft 365</li>
+<li>Gmail and Yahoo with an app password, or Outlook on the PC</li>
+<li>Email each worker their own payslip in one go</li>
+<li>Locked files remind you to send the password by phone</li>
+</ul>
+</div>
+<div class="email-stage reveal">
+<div class="fly" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3D0F05" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div>
+<img class="pic" src="email.jpg" alt="The Email It window with the file attached, the To and Subject boxes and Sign in with Microsoft selected" width="620" height="428" loading="lazy">
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="pdf-title">
+<div class="wrap feature">
+<div class="feature-copy reveal">
+<span class="eyebrow">35 document tools</span>
+<h2 class="h2" id="pdf-title">The PDF tools you use online, without sending a single file out.</h2>
+<p class="lead">Bank statements, contracts and payslips stay on your PC. Drop the files in, pick what you need, and the new file lands beside the old one.</p>
+<ul class="ticks">
 <li>PDF to Word, Excel, PowerPoint, pictures or text</li>
 <li>Word, Excel, PowerPoint and pictures to PDF</li>
-<li>Merge, split, rotate, compress, repair, page numbers</li>
+<li>Merge, split, rotate, compress, repair and number pages</li>
 <li>Sign, watermark, redact, lock and unlock</li>
 <li>Read scanned pages with the reader built into Windows</li>
 </ul>
 </div>
-<div style="flex: 1.4 1 480px; min-width: 0">
-<img src="convert.jpg" alt="The Convert Documents tool with PDF to Word selected" class="reveal" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #DFE8E6; box-shadow: 0 18px 50px rgba(11,79,74,.14)">
+<img class="pic reveal" src="convert.jpg" alt="The Convert Documents tool with PDF to Word selected" loading="lazy">
+</div>
+</section>
+
+<section class="section white" id="sectors">
+<div class="wrap">
+<h2 class="h2 reveal">Ready-made checks for your sector.</h2>
+<p class="lead reveal">Templates know Ghana Card numbers, TINs, GPS addresses, HS codes, container numbers and GRA PAYE rates. Each sector comes with example files to try first.</p>
+<div class="sectors">
+<div class="sector reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B84A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg></div><h3>Mining</h3><p>Workforce lists across sites, expired certificates, community compensation.</p></div>
+<div class="sector reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B84A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Energy and utilities</h3><p>Customer and meter records that match, billed against paid.</p></div>
+<div class="sector reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B84A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="1"/><path d="M6 7v12M10 7v12M14 7v12M18 7v12"/></svg></div><h3>Customs and revenue</h3><p>Declarations with wrong HS codes, TINs or container numbers flagged row by row.</p></div>
+<div class="sector reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B84A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></div><h3>Banks, insurers and MoMo</h3><p>Monthly reconciliations, duplicate claims and payments, audit samples.</p></div>
+<div class="sector reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B84A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg></div><h3>HR and payroll</h3><p>PAYE and SSNIT checks, ghost workers, the GRA PAYE return and payslips for everyone.</p></div>
+<div class="sector reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B84A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Health, schools and NGOs</h3><p>Spending against budget, beneficiary lists, survey results, personal data kept private.</p></div>
 </div>
 </div>
 </section>
 
-<section id="sectors" style="padding: 80px 24px">
-<div style="max-width: 1200px; margin: 0 auto">
-<h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.01em">Ready-made checks for your sector.</h2>
-<p style="margin: 14px 0 0; font-size: 18px; color: #4A615E; max-width: 680px; line-height: 1.6">Templates know Ghana Card numbers, TINs, GPS addresses, HS codes and container numbers. Each sector has demo data to try first.</p>
-<div class="g3" style="gap: 16px; margin-top: 36px">
-<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Mining</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Workforce lists across sites, expired certificates, community compensation.</p></div>
-<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Energy and utilities</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Customer and meter records that match, billed against paid.</p></div>
-<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Customs and revenue</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Declarations with wrong HS codes, TINs or container numbers flagged row by row.</p></div>
-<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Banks, insurers and MoMo</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Monthly reconciliations, duplicate claims and payments, audit samples.</p></div>
-<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">HR and payroll</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">PAYE and SSNIT checks, ghost workers, payslips and letters for everyone.</p></div>
-<div class="lift reveal" style="background: #0B4F4A; color: #FFFFFF; border-radius: 14px; padding: 22px"><h3 style="font-size: 18px">Health, schools and NGOs</h3><p style="margin: 8px 0 0; color: #D5F0EB; line-height: 1.55; font-size: 15px">Spending against budget, beneficiary lists, personal data kept private.</p></div>
+<section class="section" id="security">
+<div class="wrap it">
+<div class="reveal">
+<h2 class="h2">Your IT team will say yes.</h2>
+<p class="lead">DataClerk goes online only when you ask it to: to send an email, check for updates, or read a database you set up. A one-page security note for IT comes with every pilot.</p>
+</div>
+<div class="it-grid reveal">
+<div><h3>No cloud, no telemetry</h3><p>Files are read and written on the PC or a shared folder you choose.</p></div>
+<div><h3>Read-only databases</h3><p>Only single SELECT queries are allowed. Passwords are protected by Windows.</p></div>
+<div><h3>Tamper-evident audit log</h3><p>A changed or deleted entry is detected. Team folders keep one log per person.</p></div>
+<div><h3>Personal data protected</h3><p>Mask or code names and IDs, add AES passwords, lock files for one person.</p></div>
+<div><h3>Microsoft's own sign-in</h3><p>Email through Microsoft's sign-in page. DataClerk never sees the password.</p></div>
+<div><h3>No admin rights, offline licences</h3><p>Installs per user. Signed licence keys are checked on the PC, with no server.</p></div>
 </div>
 </div>
 </section>
 
-<section id="security" style="background: #FFFFFF; border-top: 1px solid #DFE8E6; border-bottom: 1px solid #DFE8E6; padding: 80px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 340px; min-width: 0">
-<h2 style="font-size: 34px; font-weight: 800; letter-spacing: -0.01em">Your IT team will say yes.</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; color: #4A615E">DataClerk makes no network calls except to a database you set up, and an update check you start yourself. We send a one-page security note for your IT team with every pilot.</p>
+<section class="section white" id="pricing">
+<div class="wrap">
+<h2 class="h2 reveal">Start free. Pilot it on your real files.</h2>
+<p class="lead reveal">Every licence covers every tool. After a trial or licence ends, files still open and checks still run on screen; only saving is paused.</p>
+<div class="trial-bar reveal">
+<h3>Free trial</h3><span class="price">GH₵ 0</span>
+<p class="t">14 days, every tool, no key needed.</p>
+<a class="btn btn-coral btn-sm" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe">Download the free trial</a>
 </div>
-<div class="g2" style="flex: 1.3 1 440px; min-width: 0; gap: 24px 32px">
-<div><h3 style="font-size: 16px">No cloud, no telemetry</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Files are read and written on the PC or a shared folder you choose.</p></div>
-<div><h3 style="font-size: 16px">Read-only databases</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Only single SELECT queries are allowed. Passwords are protected by Windows.</p></div>
-<div><h3 style="font-size: 16px">Tamper-evident audit log</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">A changed or deleted entry is detected. Team folders keep one log per person.</p></div>
-<div><h3 style="font-size: 16px">Personal data protected</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Mask or code names and IDs, add AES passwords, lock files for one person.</p></div>
-<div><h3 style="font-size: 16px">No admin rights needed</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Installs per user, or for every user by IT. Windows 10 and 11, 64-bit.</p></div>
-<div><h3 style="font-size: 16px">Offline licences</h3><p style="margin: 6px 0 0; color: #4A615E; line-height: 1.55; font-size: 15px">Signed keys checked on the PC. No licence server to reach.</p></div>
-</div>
-</div>
-</section>
-
-<section id="download" style="background: #FFFFFF; border-top: 1px solid #DFE8E6; border-bottom: 1px solid #DFE8E6; padding: 64px 24px">
-<div style="max-width: 1200px; margin: 0 auto" class="trial">
-<div style="flex: 1 1 520px; min-width: 0">
-<h2 style="font-size: 34px; font-weight: 800; letter-spacing: -0.01em">Download DataClerk</h2>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #4A615E">Version 1.43.0 for Windows 10 and 11 (64-bit), about 117 MB. Installs for you alone without admin rights; every tool is free to use for 14 days. The app tells you when a newer version is out.</p>
-<p style="margin: 10px 0 0; font-size: 15px; color: #4A615E">Windows may say “Windows protected your PC” because DataClerk is new: choose <b>More info</b>, then <b>Run anyway</b>.</p>
-</div>
-<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 16px 26px; border-radius: 12px; font-weight: 700; font-size: 17px">Download for Windows</a>
-</div>
-</section>
-
-<section id="pricing" style="padding: 80px 24px">
-<div style="max-width: 1200px; margin: 0 auto">
-<h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.01em">Start with a free trial. Pilot it on your real files.</h2>
-<p style="margin: 14px 0 0; font-size: 18px; color: #4A615E; max-width: 680px; line-height: 1.6">Every licence covers every tool. After a trial or licence ends, files still open and checks still run on screen; only saving is paused.</p>
-<div class="trial" style="margin-top: 36px; background: #E7F4F1; border: 1px solid #A7DDD3; border-radius: 16px; padding: 22px 26px">
-<h3 style="font-size: 20px">Free trial</h3>
-<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800">GH₵ 0</p>
-<p style="margin: 0; color: #2E4542; line-height: 1.55; flex: 1 1 260px">14 days, every tool, no key needed.</p>
-<a class="btn-gold" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe" style="padding: 12px 20px; border-radius: 10px; font-weight: 600">Download the free trial</a>
-</div>
-<div class="g4" style="gap: 20px; margin-top: 20px">
-<div style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
-<h3 style="font-size: 20px">Pilot</h3>
-<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 350</p>
-<p style="margin: 0; color: #4A615E; line-height: 1.55">30 days for one organisation, up to 5 users, with setup, training and a review.</p>
-<a class="plan-btn" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Pilot%20licence">Get this plan</a>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
-<h3 style="font-size: 20px">Small business</h3>
-<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 450</p>
-<p style="margin: 0; color: #4A615E; line-height: 1.55">A year for 1 user, with updates and support.</p>
-<a class="plan-btn" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Small%20business%20licence">Get this plan</a>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
-<h3 style="font-size: 20px">Annual</h3>
-<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 750</p>
-<p style="margin: 0; color: #4A615E; line-height: 1.55">Per user, per year, for teams, with updates and support. 10% off for 5–19 users, 20% off for 20 or more.</p>
-<a class="plan-btn" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Annual%20licence">Get this plan</a>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DFE8E6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px" class="lift reveal">
-<h3 style="font-size: 20px">Perpetual</h3>
-<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800">GH₵ 999</p>
-<p style="margin: 0; color: #4A615E; line-height: 1.55">Per user, paid once; keep using your version. Updates and support optional at GH₵ 250 a year.</p>
-<a class="plan-btn" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Perpetual%20licence">Get this plan</a>
-</div>
+<div class="plans">
+<div class="plan reveal"><h3>Pilot</h3><p class="price">GH₵ 350 <small>for 30 days</small></p><p class="d">30 days for one organisation, up to 5 users, with setup, training and a review.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Pilot%20licence">Get this plan</a></div>
+<div class="plan reveal"><h3>Small business</h3><p class="price">GH₵ 450 <small>/ year</small></p><p class="d">One user for a year, with updates and support.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Small%20business%20licence">Get this plan</a></div>
+<div class="plan best reveal"><span class="badge">For teams</span><h3>Annual</h3><p class="price">GH₵ 750 <small>/ user / year</small></p><p class="d">Updates and support included. 10% off for 5–19 users, 20% off for 20 or more.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Annual%20licence">Get this plan</a></div>
+<div class="plan reveal"><h3>Perpetual</h3><p class="price">GH₵ 999 <small>/ user</small></p><p class="d">Paid once; keep using your version. Updates and support optional at GH₵ 250 a year.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Perpetual%20licence">Get this plan</a></div>
 </div>
 </div>
 </section>
 
-<footer style="background: #0B4F4A; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
-<div style="flex: 1 1 420px; min-width: 0">
-<h2 style="font-size: 34px; font-weight: 800">See it on your own files.</h2>
-<p style="margin: 14px 0 0; color: #D5F0EB; font-size: 17px; line-height: 1.6">A 10-minute demo with the files your team handles every month.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px">
-<a class="btn-gold" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20demo" style="padding: 15px 24px; border-radius: 12px; font-weight: 600">Book a demo</a>
-<a class="btn-ghost" href="tel:+233558081323" style="padding: 15px 24px; border-radius: 12px; font-weight: 600">Call 055 808 1323</a>
+<section class="section" id="download">
+<div class="wrap download">
+<div class="dl-card reveal">
+<h2>Download DataClerk</h2>
+<p>The full app with every tool, free for 14 days. The app tells you when a newer version is out.</p>
+<div class="dl-meta"><span>Version 1.45.1</span><span>Windows 10 and 11, 64-bit</span><span>About 120 MB</span><span>No admin rights</span></div>
+<a class="btn btn-coral" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe">Download for Windows</a>
+<p class="dl-note">Windows may say “Windows protected your PC” because DataClerk is new: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+</div>
+<div class="faq reveal">
+<h3>Questions people ask</h3>
+<details><summary>Is the download a cut-down demo?</summary><p>No. It is the full DataClerk with every tool. The free trial runs for 14 days; after that files still open and checks still run, and a licence key turns saving back on.</p></details>
+<details><summary>Do my files go to the internet?</summary><p>No. Everything is worked out on your computer. DataClerk only goes online when you send an email, check for updates, or connect a database you set up.</p></details>
+<details><summary>I have never used Excel much. Can I still use it?</summary><p>Yes. Type what you need in plain words on the Home page, try the example file first, and follow “What next?” after each result.</p></details>
+<details><summary>Can my whole team share saved jobs?</summary><p>Yes. Point DataClerk at a shared team folder and everyone sees the same saved jobs and database connections, with one audit log per person.</p></details>
+<details><summary>How do I pay for a licence?</summary><p>Choose a plan above and send the email, or call 055 808 1323. You receive a licence key to paste into DataClerk.</p></details>
 </div>
 </div>
-<div style="flex: 0 1 320px; color: #D5F0EB; font-size: 15px; line-height: 1.8">
-<p style="margin: 0; color: #FFFFFF; font-weight: 600">Jeremiah Amponsah</p>
-<p style="margin: 0"><a href="mailto:amponsah.jeremiah@yahoo.com" style="color: #FFD2C6">amponsah.jeremiah@yahoo.com</a></p>
-<p style="margin: 0">Made in Ghana · Version 1.43.0</p>
-<p style="margin: 0"><a href="LICENSE.txt" style="color: #FFD2C6">Licence agreement</a> · <a href="PRIVACY.txt" style="color: #FFD2C6">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt" style="color: #FFD2C6">Notices</a></p>
+</section>
+
+</main>
+
+<footer class="foot">
+<div class="wrap foot-grid">
+<div class="reveal">
+<h2>See it on your own files.</h2>
+<p style="margin-top:14px;font-size:17px">A 10-minute demo with the files your team handles every month.</p>
+<div class="hero-cta" style="margin-top:24px">
+<a class="btn btn-coral" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20demo">Book a demo</a>
+<a class="btn btn-ghost" href="tel:+233558081323">Call 055 808 1323</a>
 </div>
 </div>
-<div class="accent-line"></div>
+<div class="foot-links">
+<p style="color:#fff;font-weight:600">Jeremiah Amponsah</p>
+<p><a href="mailto:amponsah.jeremiah@yahoo.com">amponsah.jeremiah@yahoo.com</a></p>
+<p>Made in Ghana · Version 1.45.1</p>
+<p><a href="LICENSE.txt">Licence agreement</a> · <a href="PRIVACY.txt">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt">Notices</a></p>
+</div>
+</div>
+<div class="kente" aria-hidden="true"></div>
 </footer>
 
-</div>
+<script>
+(function(){
+  // mobile menu
+  var mb=document.querySelector('.menu-btn'),links=document.getElementById('links');
+  mb.addEventListener('click',function(){var o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+  // tool groups
+  var G=[
+   {n:'Check and clean',c:'#0F766E',s:'Score a file from A to D, list every problem, and fix it in a new copy.',e:['Staff list with 2,400 rows','Grade B: 38 phone numbers too short, 12 Ghana Card numbers in the wrong format, 4 people listed twice.'],t:[['Data Quality Check','Score a file and list every problem'],['Clean & Validate','Fix names, phones, dates and IDs'],['Find Duplicates','Even with different spellings'],['Protect & Share','Hide personal data before a file leaves']]},
+   {n:'Reconcile',c:'#12865B',s:'Match two lists and explain every difference, from bank statements to mobile money.',e:['Cash book and the bank PDF','Reconciled to 0.00: 3 unpresented cheques, 2 lodgements in transit, a double SMS fee.'],t:[['Bank Reconciliation','Excel or the PDF the bank emails'],['Mobile money','MTN, Telecel and AT wallets'],['Reconcile Amounts','Billed against paid, by key'],['Compare Files','What was added, removed or changed']]},
+   {n:'Payroll and budgets',c:'#B4500A',s:'Check PAYE and SSNIT, make payslips, and keep spending inside the budget.',e:['November payroll','2 PAYE amounts off by more than GH₵ 1, the GRA Schedule A ready to file, 40 payslips emailed.'],t:[['Payroll Check','PAYE and SSNIT against GRA rates'],['GRA PAYE return','Schedule A from the payroll'],['Payslips','One PDF per worker, emailed'],['Budget vs Actual','With a forecast for the coming months']]},
+   {n:'Audit',c:'#7A2DD6',s:'The tests auditors run every year, repeatable and on record.',e:['Supplier invoices','19 missing invoice numbers, 6 repeated, 45 amounts split just under GH₵ 5,000.'],t:[['Audit Tests','Gaps, ageing, sampling, Benford'],['Findings Report','Monthly charts in one PDF'],['Dashboard','Every saved job at a glance'],['Audit Log','A tamper-evident record of files']]},
+   {n:'Documents',c:'#0E7490',s:'35 PDF and Office tools that never upload a file.',e:['A 60-page bank statement PDF','Turned into an Excel table, one row per transaction, ready to reconcile.'],t:[['PDF to Word or Excel','Tables come out as tables'],['Merge and split','Reorder pages by dragging'],['Sign and redact','Hide what others must not see'],['Read scanned pages','With the reader built into Windows']]},
+   {n:'Analyse and report',c:'#9D174D',s:'Answers in plain words, then a report you can present.',e:['Three years of shop sales','Total by branch and month, a Ghana regions map, and a PowerPoint for Monday.'],t:[['Ask in Plain Words','“Total sales by branch”'],['Pivot & Group','Totals without formulas'],['Statistics','Results explained in sentences'],['Report Builder','PDF, PowerPoint or web page']]},
+   {n:'SQL and databases',c:'#4338CA',s:'Query files and databases together, read-only and safe.',e:['Two branch databases','A data dictionary of every table, and the 14 columns that differ between them.'],t:[['SQL Workbench','Join files and tables with SQL'],['Data Dictionary','Every column described'],['Compare Databases','Tables and columns side by side'],['Scheduled checks','Quality checks on a timetable']]},
+   {n:'Automate and share',c:'#C8442F',s:'Save a job once; it runs again on its own and sends the result.',e:['Monthly sales check','Runs every 1st of the month at 7:00 and emails the report to the manager.'],t:[['Saved Jobs','Run the same steps every month'],['Schedules and folders','When a new file lands, it runs'],['Email It','Send any result from DataClerk'],['Team folder','Shared jobs, one log per person']]}
+  ];
+  var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  G.forEach(function(g,i){
+    var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.id='tab'+i;
+    b.setAttribute('aria-controls','panel'+i);b.style.setProperty('--c',g.c);b.innerHTML='<i></i>'+esc(g.n);
+    b.addEventListener('click',function(){select(i,true)});tabs.appendChild(b);
+    var p=document.createElement('div');p.className='panel';p.id='panel'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab'+i);p.style.setProperty('--c',g.c);
+    p.innerHTML='<div><h3>'+esc(g.n)+'</h3><p class="say">'+esc(g.s)+'</p><div class="eg"><b>Example: '+esc(g.e[0])+'</b>'+esc(g.e[1])+'</div></div><ul class="tool-list">'+g.t.map(function(t){return '<li><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></li>'}).join('')+'</ul>';
+    panels.appendChild(p);
+  });
+  var cur=0,auto=null;
+  function select(i,user){
+    cur=i;[].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+    [].forEach.call(panels.children,function(p,k){p.hidden=k!==i;if(k===i){p.style.animation='none';p.offsetHeight;p.style.animation=''}});
+    if(user&&auto){clearInterval(auto);auto=null}
+  }
+  tabs.addEventListener('keydown',function(e){var n=G.length;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var i=(cur+(e.key==='ArrowRight'?1:n-1))%n;select(i,true);tabs.children[i].focus();e.preventDefault()}});
+  select(0);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal on scroll, and slow automatic tour of the tool groups while they are on screen
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  if(!reduce&&'IntersectionObserver' in window){
+    var started=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;auto=setInterval(function(){select((cur+1)%G.length)},6000)}},{threshold:.4}).observe(panels);
+  }
+
+  // live reconciliation
+  var rows=[].slice.call(document.querySelectorAll('#rec tbody tr')),diff=document.getElementById('diff'),timers=[];
+  var amounts=[0,0,0,1940,12];
+  function fmt(v){return v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function run(){
+    timers.forEach(clearTimeout);timers=[];var left=1952;diff.textContent=fmt(left);diff.classList.remove('zero');
+    rows.forEach(function(r){r.className='';r.querySelector('.tag').textContent='Checking…'});
+    rows.forEach(function(r,i){timers.push(setTimeout(function(){
+      r.classList.add(r.dataset.f?'flag':'on');r.querySelector('.tag').textContent=r.dataset.r;
+      if(amounts[i]){var from=left,to=left-amounts[i],t0=null;left=to;
+        (function step(ts){t0=t0||ts;var k=Math.min(1,(ts-t0)/600);diff.textContent=fmt(from+(to-from)*k);if(k<1)requestAnimationFrame(step);else if(to===0){diff.classList.add('zero');diff.textContent='0.00 ✓'}})(performance.now());}
+    },700+i*900))});
+  }
+  document.getElementById('replay').addEventListener('click',run);
+  if(reduce){rows.forEach(function(r){r.classList.add(r.dataset.f?'flag':'on');r.querySelector('.tag').textContent=r.dataset.r});diff.textContent='0.00 ✓';diff.classList.add('zero')}
+  else if('IntersectionObserver' in window){var seen=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!seen){seen=true;run()}},{threshold:.5}).observe(document.getElementById('rec'))}
+  else run();
+})();
+</script>
 </body>
 </html>
