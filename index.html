@@ -35,12 +35,6 @@ p{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
 
-/* kente-inspired woven band: the one Ghanaian signature, used at the top and bottom */
-.kente{height:8px;background:
-  repeating-linear-gradient(90deg,var(--gold) 0 26px,var(--deep) 26px 30px,var(--green) 30px 52px,var(--deep) 52px 56px,var(--coral) 56px 78px,var(--deep) 78px 82px,var(--teal-2) 82px 104px,var(--deep) 104px 108px);
-  background-size:216px 100%;animation:weave 18s linear infinite}
-.kente.thin{height:5px}
-@keyframes weave{to{background-position:216px 0}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;white-space:nowrap}
@@ -202,7 +196,7 @@ tr.flag td{background:#FFF6F3}
 /* sectors */
 .sectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
 .sector{background:var(--deep);color:var(--white);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
-.sector::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,var(--green) 18px 36px,var(--coral) 36px 54px);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.sector::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
 .sector:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(11,79,74,.28)}
 .sector:hover::after{transform:scaleX(1)}
 .sector .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}
@@ -274,7 +268,6 @@ details p{padding:0 20px 18px;color:var(--muted)}
 <script>document.documentElement.classList.add('js')</script>
 
 <header class="top">
-<div class="kente thin" aria-hidden="true"></div>
 <nav class="wrap nav" aria-label="Main">
 <a class="brand" href="#top">
 <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0F766E"/><rect x="9" y="8" width="13" height="17" rx="3" fill="#99F6E4"/><rect x="13" y="11" width="14" height="18" rx="3" fill="#FFFFFF"/><rect x="16" y="15" width="8" height="2" rx="1" fill="#CCFBF1"/><rect x="16" y="19" width="8" height="2" rx="1" fill="#CCFBF1"/><circle cx="27" cy="27" r="6" fill="#FF7A5C"/><path d="M24.5 27l1.8 1.8 3.4-3.6" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -505,7 +498,6 @@ DataClerk</a>
 <p><a href="LICENSE.txt">Licence agreement</a> · <a href="PRIVACY.txt">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt">Notices</a></p>
 </div>
 </div>
-<div class="kente" aria-hidden="true"></div>
 </footer>
 
 <script>
