@@ -311,7 +311,7 @@ DataClerk</a>
 <section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<a class="pill rise d1" href="#email"><b>New 1.45</b> Email any result straight from DataClerk</a>
+<a class="pill rise d1" href="#tools"><b>New 1.47</b> Predict, spot the unusual, map your points, repeat your steps</a>
 <h1 class="rise d2">Your office clerk for <span class="sr-only">data and documents.</span><span class="rotator" aria-hidden="true"><span><span>bank statements.</span><span>payroll.</span><span>spreadsheets.</span><span>PDFs.</span><span>audits.</span><span>mobile money.</span><span>bank statements.</span></span></span></h1>
 <p class="hero-sub rise d3">DataClerk checks, cleans, reconciles, converts and reports on your Excel, CSV and PDF files, all on your own computer. Your files stay in the office, and your originals are never changed.</p>
 <div class="hero-cta rise d4">
@@ -486,7 +486,7 @@ DataClerk</a>
 <div class="dl-card reveal">
 <h2>Download DataClerk</h2>
 <p>The full app with every tool, free for 14 days. The app tells you when a newer version is out.</p>
-<div class="dl-meta"><span>Version 1.45.1</span><span>Windows 10 and 11, 64-bit</span><span>About 120 MB</span><span>No admin rights</span></div>
+<div class="dl-meta"><span>Version 1.47.0</span><span>Windows 10 and 11, 64-bit</span><span>About 120 MB</span><span>No admin rights</span></div>
 <a class="btn btn-coral" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe">Download for Windows</a>
 <p class="dl-note">Windows may say “Windows protected your PC” because DataClerk is new: choose <b>More info</b>, then <b>Run anyway</b>.</p>
 </div>
@@ -542,7 +542,7 @@ DataClerk</a>
 <div class="foot-links">
 <p style="color:#fff;font-weight:600">Jeremiah Amponsah</p>
 <p><a href="mailto:amponsah.jeremiah@yahoo.com">amponsah.jeremiah@yahoo.com</a></p>
-<p>Made in Ghana · Version 1.45.1</p>
+<p>Made in Ghana · Version 1.47.0</p>
 <p><a href="LICENSE.txt">Licence agreement</a> · <a href="PRIVACY.txt">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt">Notices</a></p>
 </div>
 </div>
@@ -562,9 +562,9 @@ DataClerk</a>
    {k:'Payroll',n:'Payroll and budgets',c:'#B4500A',s:'Check PAYE and SSNIT, make payslips, and keep spending inside the budget.',e:['November payroll','2 PAYE amounts off by more than GH₵ 1, the GRA Schedule A ready to file, 40 payslips emailed.'],t:[['Payroll Check','PAYE and SSNIT against GRA rates'],['GRA PAYE return','Schedule A from the payroll'],['Payslips','One PDF per worker, emailed'],['Budget vs Actual','With a forecast for the coming months']]},
    {k:'Audit',n:'Audit',c:'#7A2DD6',s:'The tests auditors run every year, repeatable and on record.',e:['Supplier invoices','19 missing invoice numbers, 6 repeated, 45 amounts split just under GH₵ 5,000.'],t:[['Audit Tests','Gaps, ageing, sampling, Benford'],['Findings Report','Monthly charts in one PDF'],['Dashboard','Every saved job at a glance'],['Audit Log','A tamper-evident record of files']]},
    {k:'Documents',n:'Documents',c:'#0E7490',s:'35 PDF and Office tools that never upload a file.',e:['A 60-page bank statement PDF','Turned into an Excel table, one row per transaction, ready to reconcile.'],t:[['PDF to Word or Excel','Tables come out as tables'],['Merge and split','Reorder pages by dragging'],['Sign and redact','Hide what others must not see'],['Read scanned pages','With the reader built into Windows']]},
-   {k:'Analyse',n:'Analyse and report',c:'#9D174D',s:'Answers in plain words, then a report you can present.',e:['Three years of shop sales','Total by branch and month, a Ghana regions map, and a PowerPoint for Monday.'],t:[['Ask in Plain Words','“Total sales by branch”'],['Pivot & Group','Totals without formulas'],['Statistics','Results explained in sentences'],['Report Builder','PDF, PowerPoint or web page']]},
+   {k:'Analyse',n:'Analyse and report',c:'#9D174D',s:'Answers in plain words, then a report you can present.',e:['Three years of shop sales','Total by branch and month, a Ghana regions map, and a PowerPoint for Monday.'],t:[['Predict','Who will pay late, leave or default'],['Find the Unusual','Odd rows, each with a reason'],['Map My Points','GPS points on a shareable map'],['Report Builder','PDF, PowerPoint or web page']]},
    {k:'Databases',n:'SQL and databases',c:'#4338CA',s:'Query files and databases together, read-only and safe.',e:['Two branch databases','A data dictionary of every table, and the 14 columns that differ between them.'],t:[['SQL Workbench','Join files and tables with SQL'],['Data Dictionary','Every column described'],['Compare Databases','Tables and columns side by side'],['Scheduled checks','Quality checks on a timetable']]},
-   {k:'Automate',n:'Automate and share',c:'#C8442F',s:'Save a job once; it runs again on its own and sends the result.',e:['Monthly sales check','Runs every 1st of the month at 7:00 and emails the report to the manager.'],t:[['Saved Jobs','Run the same steps every month'],['Schedules and folders','When a new file lands, it runs'],['Email It','Send any result from DataClerk'],['Team folder','Shared jobs, one log per person']]}
+   {k:'Automate',n:'Automate and share',c:'#C8442F',s:'Save a job once; it runs again on its own and sends the result.',e:['Monthly sales check','Runs every 1st of the month at 7:00 and emails the report to the manager.'],t:[['Repeat My Steps','Clean → filter → total, saved as one job'],['Schedules and folders','When a new file lands, it runs'],['Email It','Send any result from DataClerk'],['Data-Entry Sheet','Excel forms that stop typing mistakes']]}
   ];
   var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
@@ -595,7 +595,7 @@ DataClerk</a>
 
 
   // checkout (Paystack). Without a public key the buttons stay as email links.
-  var PAYSTACK_KEY='pk_test_2e3a9f3e5ec8bc204877984bba77bc832eef6fc5';
+  var PAYSTACK_KEY='pk_live_d0e4316779fe7656ad254082789e512760b59ca8';
   var PLANS={pilot:{t:'Pilot licence',s:'30 days for one organisation, up to 5 users.',p:350,per:false,max:5},
     small:{t:'Small business licence',s:'One user for a year, with updates and support.',p:450,per:false,max:1},
     annual:{t:'Annual licence',s:'Per user, per year. 10% off for 5–19 users, 20% off for 20 or more.',p:750,per:true,max:500},
