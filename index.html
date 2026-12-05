@@ -496,7 +496,7 @@ DataClerk</a>
 <details><summary>Do my files go to the internet?</summary><p>No. Everything is worked out on your computer. DataClerk only goes online when you send an email, check for updates, or connect a database you set up.</p></details>
 <details><summary>I have never used Excel much. Can I still use it?</summary><p>Yes. Type what you need in plain words on the Home page, try the example file first, and follow “What next?” after each result.</p></details>
 <details><summary>Can my whole team share saved jobs?</summary><p>Yes. Point DataClerk at a shared team folder and everyone sees the same saved jobs and database connections, with one audit log per person.</p></details>
-<details><summary>How do I pay for a licence?</summary><p>Press “Get this plan”, fill in your details and pay with MTN MoMo, Telecel Cash, AirtelTigo Money or a card through Paystack. Your licence key is emailed to you, usually within the hour on working days. You can also call 055 808 1323.</p></details>
+<details><summary>How do I pay for a licence?</summary><p>Press “Get this plan”, fill in your details and pay with MTN MoMo, Telecel Cash, AirtelTigo Money or a card through Paystack. Your licence key is emailed to you, usually within the hour on working days; if it is not in your inbox, check your Spam or Junk folder. You can also call 055 808 1323.</p></details>
 </div>
 </div>
 </section>
@@ -631,7 +631,7 @@ DataClerk</a>
         custom_fields:[{display_name:'Plan',variable_name:'plan',value:PLANS[plan.code].t},{display_name:'Users',variable_name:'users',value:String(n)},
           {display_name:'Organisation',variable_name:'organisation',value:org},{display_name:'Name',variable_name:'name',value:name},{display_name:'Phone',variable_name:'phone',value:phone}]},
       onSuccess:function(tr){$('buy-form').hidden=true;$('buy-done').hidden=false;
-        $('buy-done-text').textContent='Your '+PLANS[plan.code].t.toLowerCase()+' key will be emailed to '+email+', usually within the hour on working days. Keep this reference: '+(tr&&tr.reference||ref)+'.';box.showModal()},
+        $('buy-done-text').textContent='Your '+PLANS[plan.code].t.toLowerCase()+' key will be emailed to '+email+', usually within the hour on working days. If it is not in your inbox, look in your Spam or Junk folder and mark it “Not spam”. Keep this reference: '+(tr&&tr.reference||ref)+'.';box.showModal()},
       onCancel:function(){box.showModal();$('b-err').textContent='Payment cancelled. Nothing was charged.'},
       onError:function(er){box.showModal();$('b-err').textContent='The payment window did not open: '+(er&&er.message||'please try again')+'.'}});
   });
