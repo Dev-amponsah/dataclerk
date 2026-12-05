@@ -261,6 +261,28 @@ details p{padding:0 20px 18px;color:var(--muted)}
 .foot-links a{color:#FFD2C6}
 @media (max-width:820px){.foot-grid{grid-template-columns:1fr}}
 
+
+/* checkout */
+dialog.buy-box{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 32px));box-shadow:0 40px 90px rgba(4,40,37,.45);color:var(--ink)}
+dialog.buy-box::backdrop{background:rgba(8,40,37,.6);backdrop-filter:blur(3px)}
+.buy-head{background:var(--deep);color:var(--white);padding:22px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.buy-head h3{font-size:22px}.buy-head p{color:#B9E3DB;font-size:14.5px;margin-top:4px}
+.buy-x{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+.buy-body{padding:22px 26px 26px;display:grid;gap:14px}
+.buy-body label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.buy-body label small{font-weight:400;color:var(--muted)}
+.buy-body input,.buy-body select{font:500 16px var(--text);padding:11px 13px;border:1px solid #C9D8D5;border-radius:10px;color:var(--ink);background:#fff;width:100%}
+.buy-body input:focus,.buy-body select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.buy-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.buy-two{grid-template-columns:1fr}}
+.buy-total{display:flex;justify-content:space-between;align-items:baseline;background:var(--mint);border-radius:12px;padding:14px 16px}
+.buy-total b{font:800 26px var(--head)}
+.buy-total span{color:var(--body);font-size:14.5px}
+.buy-err{color:var(--red);font-size:14.5px;min-height:1px}
+.buy-note{font-size:13.5px;color:var(--muted)}
+.buy-done{padding:30px 26px;text-align:center}
+.buy-done h3{font-size:24px;margin-top:14px}.buy-done p{margin-top:10px;color:var(--body)}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -451,10 +473,10 @@ DataClerk</a>
 <a class="btn btn-coral btn-sm" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe">Download the free trial</a>
 </div>
 <div class="plans">
-<div class="plan reveal"><h3>Pilot</h3><p class="price">GH₵ 350 <small>for 30 days</small></p><p class="d">30 days for one organisation, up to 5 users, with setup, training and a review.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Pilot%20licence">Get this plan</a></div>
-<div class="plan reveal"><h3>Small business</h3><p class="price">GH₵ 450 <small>/ year</small></p><p class="d">One user for a year, with updates and support.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Small%20business%20licence">Get this plan</a></div>
-<div class="plan best reveal"><span class="badge">For teams</span><h3>Annual</h3><p class="price">GH₵ 750 <small>/ user / year</small></p><p class="d">Updates and support included. 10% off for 5–19 users, 20% off for 20 or more.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Annual%20licence">Get this plan</a></div>
-<div class="plan reveal"><h3>Perpetual</h3><p class="price">GH₵ 999 <small>/ user</small></p><p class="d">Paid once; keep using your version. Updates and support optional at GH₵ 250 a year.</p><a class="btn btn-line btn-sm" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Perpetual%20licence">Get this plan</a></div>
+<div class="plan reveal"><h3>Pilot</h3><p class="price">GH₵ 350 <small>for 30 days</small></p><p class="d">30 days for one organisation, up to 5 users, with setup, training and a review.</p><a class="btn btn-line btn-sm buy" data-plan="pilot" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Pilot%20licence">Get this plan</a></div>
+<div class="plan reveal"><h3>Small business</h3><p class="price">GH₵ 450 <small>/ year</small></p><p class="d">One user for a year, with updates and support.</p><a class="btn btn-line btn-sm buy" data-plan="small" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Small%20business%20licence">Get this plan</a></div>
+<div class="plan best reveal"><span class="badge">For teams</span><h3>Annual</h3><p class="price">GH₵ 750 <small>/ user / year</small></p><p class="d">Updates and support included. 10% off for 5–19 users, 20% off for 20 or more.</p><a class="btn btn-line btn-sm buy" data-plan="annual" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Annual%20licence">Get this plan</a></div>
+<div class="plan reveal"><h3>Perpetual</h3><p class="price">GH₵ 999 <small>/ user</small></p><p class="d">Paid once; keep using your version. Updates and support optional at GH₵ 250 a year.</p><a class="btn btn-line btn-sm buy" data-plan="perpetual" href="mailto:amponsah.jeremiah@yahoo.com?subject=DataClerk%20Perpetual%20licence">Get this plan</a></div>
 </div>
 </div>
 </section>
@@ -474,12 +496,38 @@ DataClerk</a>
 <details><summary>Do my files go to the internet?</summary><p>No. Everything is worked out on your computer. DataClerk only goes online when you send an email, check for updates, or connect a database you set up.</p></details>
 <details><summary>I have never used Excel much. Can I still use it?</summary><p>Yes. Type what you need in plain words on the Home page, try the example file first, and follow “What next?” after each result.</p></details>
 <details><summary>Can my whole team share saved jobs?</summary><p>Yes. Point DataClerk at a shared team folder and everyone sees the same saved jobs and database connections, with one audit log per person.</p></details>
-<details><summary>How do I pay for a licence?</summary><p>Choose a plan above and send the email, or call 055 808 1323. You receive a licence key to paste into DataClerk.</p></details>
+<details><summary>How do I pay for a licence?</summary><p>Press “Get this plan”, fill in your details and pay with MTN MoMo, Telecel Cash, AirtelTigo Money or a card through Paystack. Your licence key is emailed to you, usually within the hour on working days. You can also call 055 808 1323.</p></details>
 </div>
 </div>
 </section>
 
 </main>
+
+<dialog class="buy-box" id="buy" aria-labelledby="buy-title">
+<form method="dialog" id="buy-form" novalidate>
+<div class="buy-head"><div><h3 id="buy-title">Annual licence</h3><p id="buy-sub">Pay with MoMo or card through Paystack. Your licence key is emailed to you.</p></div><button class="buy-x" type="button" id="buy-close" aria-label="Close">×</button></div>
+<div class="buy-body">
+<div class="buy-two">
+<label>Your name<input id="b-name" autocomplete="name" required></label>
+<label>Phone<input id="b-phone" type="tel" autocomplete="tel" placeholder="024 123 4567"></label>
+</div>
+<label>Organisation <small>– the licence is made out to this name</small><input id="b-org" autocomplete="organization" placeholder="Your company, or your own name"></label>
+<label>Email <small>– we send the licence key here</small><input id="b-email" type="email" autocomplete="email" required></label>
+<label id="b-users-row">Number of users<input id="b-users" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
+<div class="buy-total"><span id="b-calc">1 user × GH₵ 750</span><b id="b-total">GH₵ 750.00</b></div>
+<p class="buy-err" id="b-err" role="alert"></p>
+<button class="btn btn-coral" type="submit" id="b-pay">Pay GH₵ 750.00</button>
+<p class="buy-note">Payments are handled by Paystack. DataClerk never sees your card or MoMo PIN. Need an invoice or a quote instead? Email amponsah.jeremiah@yahoo.com.</p>
+</div>
+</form>
+<div class="buy-done" id="buy-done" hidden>
+<svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true" style="margin:0 auto"><circle cx="12" cy="12" r="11" fill="#12865B"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Payment received – thank you</h3>
+<p id="buy-done-text"></p>
+<p><a class="btn btn-coral btn-sm" href="https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe">Download DataClerk</a></p>
+</div>
+</dialog>
+
 
 <footer class="foot">
 <div class="wrap foot-grid">
@@ -544,6 +592,49 @@ DataClerk</a>
   if(!reduce&&'IntersectionObserver' in window){
     var started=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;auto=setInterval(function(){select((cur+1)%G.length)},6000)}},{threshold:.4}).observe(panels);
   }
+
+
+  // checkout (Paystack). Without a public key the buttons stay as email links.
+  var PAYSTACK_KEY='pk_test_2e3a9f3e5ec8bc204877984bba77bc832eef6fc5';
+  var PLANS={pilot:{t:'Pilot licence',s:'30 days for one organisation, up to 5 users.',p:350,per:false,max:5},
+    small:{t:'Small business licence',s:'One user for a year, with updates and support.',p:450,per:false,max:1},
+    annual:{t:'Annual licence',s:'Per user, per year. 10% off for 5–19 users, 20% off for 20 or more.',p:750,per:true,max:500},
+    perpetual:{t:'Perpetual licence',s:'Per user, paid once. Updates optional at GH₵ 250 a year.',p:999,per:true,max:500}};
+  var box=document.getElementById('buy'),plan=null,$=function(id){return document.getElementById(id)};
+  function cedis(v){return 'GH₵ '+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function users(){var n=parseInt($('b-users').value,10);return isNaN(n)||n<1?1:Math.min(n,plan.max)}
+  function total(){var p=PLANS[plan.code],n=users();if(!p.per)return p.p;var off=plan.code==='annual'?(n>=20?.2:n>=5?.1:0):0;return Math.round(p.p*n*(1-off)*100)/100}
+  function update(){var p=PLANS[plan.code],n=users(),t=total();
+    $('b-calc').textContent=p.per?(n+' user'+(n>1?'s':'')+' × '+cedis(p.p)+(plan.code==='annual'&&n>=5?' − '+(n>=20?20:10)+'%':'')):(plan.code==='pilot'?'Up to 5 users, 30 days':'1 user, 1 year');
+    $('b-total').textContent=cedis(t);$('b-pay').textContent='Pay '+cedis(t)}
+  function open(code){plan={code:code,max:PLANS[code].max};var p=PLANS[code];
+    $('buy-title').textContent=p.t;$('buy-sub').textContent=p.s;$('b-users').value=code==='pilot'?5:1;$('b-users').max=p.max;
+    $('b-users-row').hidden=code==='small';$('b-users-row').firstChild.textContent=code==='pilot'?'Number of users (up to 5)':'Number of users';
+    $('b-err').textContent=PAYSTACK_KEY.indexOf('pk_test_')===0?'Test mode: no real money is taken.':'';$('buy-form').hidden=false;$('buy-done').hidden=true;update();
+    if(!window.PaystackPop){var sc=document.createElement('script');sc.src='https://js.paystack.co/v2/inline.js';document.head.appendChild(sc)}
+    box.showModal();$('b-name').focus()}
+  if(PAYSTACK_KEY&&box.showModal){
+    document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.dataset.plan)})});
+  }
+  $('buy-close').addEventListener('click',function(){box.close()});
+  $('b-users').addEventListener('input',update);
+  $('buy-form').addEventListener('submit',function(e){e.preventDefault();
+    var name=$('b-name').value.trim(),email=$('b-email').value.trim(),org=$('b-org').value.trim()||name,phone=$('b-phone').value.trim(),n=users(),t=total();
+    if(!name){$('b-err').textContent='Enter your name.';return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('b-err').textContent='Enter the email address the licence key should go to.';return}
+    if(!window.PaystackPop){$('b-err').textContent='The payment window is still loading. Try again in a moment.';return}
+    $('b-err').textContent='';var ref='DC-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    box.close();
+    new window.PaystackPop().newTransaction({key:PAYSTACK_KEY,email:email,amount:Math.round(t*100),currency:'GHS',reference:ref,
+      channels:['mobile_money','card','bank_transfer'],
+      metadata:{plan:plan.code,users:n,organisation:org,name:name,phone:phone,email:email,
+        custom_fields:[{display_name:'Plan',variable_name:'plan',value:PLANS[plan.code].t},{display_name:'Users',variable_name:'users',value:String(n)},
+          {display_name:'Organisation',variable_name:'organisation',value:org},{display_name:'Name',variable_name:'name',value:name},{display_name:'Phone',variable_name:'phone',value:phone}]},
+      onSuccess:function(tr){$('buy-form').hidden=true;$('buy-done').hidden=false;
+        $('buy-done-text').textContent='Your '+PLANS[plan.code].t.toLowerCase()+' key will be emailed to '+email+', usually within the hour on working days. Keep this reference: '+(tr&&tr.reference||ref)+'.';box.showModal()},
+      onCancel:function(){box.showModal();$('b-err').textContent='Payment cancelled. Nothing was charged.'},
+      onError:function(er){box.showModal();$('b-err').textContent='The payment window did not open: '+(er&&er.message||'please try again')+'.'}});
+  });
 
   // live reconciliation
   var rows=[].slice.call(document.querySelectorAll('#rec tbody tr')),diff=document.getElementById('diff'),timers=[];
