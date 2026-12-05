@@ -76,7 +76,7 @@ p{margin:0}
 /* hero */
 .hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(20,160,143,.55),transparent 60%),linear-gradient(140deg,#083E3A 0%,var(--deep) 40%,var(--teal) 100%);color:var(--white);padding:80px 0 88px;overflow:hidden;position:relative}
 .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 75%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:48px;align-items:center;position:relative}
 .hero-copy{}
 .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#E9FBF7;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;text-decoration:none}
 .pill b{white-space:nowrap;background:var(--coral);color:var(--coral-ink);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
@@ -95,14 +95,14 @@ p{margin:0}
 .frame{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.4);background:#0B4F4A}
 .frame-bar{display:flex;gap:7px;padding:11px 14px;background:rgba(255,255,255,.08)}
 .frame-bar i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.35)}
-.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:var(--white);color:var(--ink);border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;box-shadow:0 16px 36px rgba(4,40,37,.35);animation:pop .8s cubic-bezier(.2,.8,.2,1.2) both,bob 5s ease-in-out infinite}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:var(--white);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:13.5px;font-weight:600;box-shadow:0 16px 36px rgba(4,40,37,.35);animation:pop .8s cubic-bezier(.2,.8,.2,1.2) both,bob 5s ease-in-out infinite}
 .chip small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(16px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .shot{padding:28px 0 34px}
-.c1{top:0;left:-24px;animation-delay:1s,2s}
-.c2{top:44%;right:-24px;animation-delay:1.3s,3.1s}
-.c3{bottom:0;left:40px;animation-delay:1.6s,2.6s}
+.c1{top:4px;left:-22px;animation-delay:1s,2s}
+.c2{top:auto;bottom:4px;right:-18px;animation-delay:1.3s,3.1s}
+.c3{bottom:4px;left:-22px;animation-delay:1.6s,2.6s}
 @media (max-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}.c1{left:8px}.c2{right:8px}}
 @media (max-width:560px){.chip{display:none}}
 
@@ -159,8 +159,10 @@ tr.flag td{background:#FFF6F3}
 @media (max-width:560px){.rec td,.rec th{padding-left:12px;padding-right:12px}.hide-sm{display:none}}
 
 /* tools tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.tab{border:1px solid var(--line);background:var(--white);color:var(--body);border-radius:999px;padding:10px 18px;font:600 15px var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s ease}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:40px}
+@media (max-width:1100px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--body);border-radius:999px;padding:10px 12px;font:600 14.5px var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:all .2s ease}
 .tab i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .tab:hover{border-color:var(--c)}
 .tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:var(--white)}
@@ -312,7 +314,7 @@ DataClerk</a>
 <div class="chip c2"><span style="display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0F766E;color:#fff;font:800 14px var(--head)">A</span><span>Quality score A<small>2 problems fixed</small></span></div>
 <div class="chip c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8442F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>40 payslips emailed<small>one to each worker</small></span></div>
 <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="home.jpg" alt="DataClerk home screen with the What do you want to do? box and the tools grouped by job" width="1440" height="900">
+<img src="home.jpg" alt="DataClerk home screen with the What do you want to do? box and the tools grouped by job" width="1530" height="942">
 </div>
 </div>
 </div>
@@ -515,20 +517,20 @@ DataClerk</a>
 
   // tool groups
   var G=[
-   {n:'Check and clean',c:'#0F766E',s:'Score a file from A to D, list every problem, and fix it in a new copy.',e:['Staff list with 2,400 rows','Grade B: 38 phone numbers too short, 12 Ghana Card numbers in the wrong format, 4 people listed twice.'],t:[['Data Quality Check','Score a file and list every problem'],['Clean & Validate','Fix names, phones, dates and IDs'],['Find Duplicates','Even with different spellings'],['Protect & Share','Hide personal data before a file leaves']]},
-   {n:'Reconcile',c:'#12865B',s:'Match two lists and explain every difference, from bank statements to mobile money.',e:['Cash book and the bank PDF','Reconciled to 0.00: 3 unpresented cheques, 2 lodgements in transit, a double SMS fee.'],t:[['Bank Reconciliation','Excel or the PDF the bank emails'],['Mobile money','MTN, Telecel and AT wallets'],['Reconcile Amounts','Billed against paid, by key'],['Compare Files','What was added, removed or changed']]},
-   {n:'Payroll and budgets',c:'#B4500A',s:'Check PAYE and SSNIT, make payslips, and keep spending inside the budget.',e:['November payroll','2 PAYE amounts off by more than GH₵ 1, the GRA Schedule A ready to file, 40 payslips emailed.'],t:[['Payroll Check','PAYE and SSNIT against GRA rates'],['GRA PAYE return','Schedule A from the payroll'],['Payslips','One PDF per worker, emailed'],['Budget vs Actual','With a forecast for the coming months']]},
-   {n:'Audit',c:'#7A2DD6',s:'The tests auditors run every year, repeatable and on record.',e:['Supplier invoices','19 missing invoice numbers, 6 repeated, 45 amounts split just under GH₵ 5,000.'],t:[['Audit Tests','Gaps, ageing, sampling, Benford'],['Findings Report','Monthly charts in one PDF'],['Dashboard','Every saved job at a glance'],['Audit Log','A tamper-evident record of files']]},
-   {n:'Documents',c:'#0E7490',s:'35 PDF and Office tools that never upload a file.',e:['A 60-page bank statement PDF','Turned into an Excel table, one row per transaction, ready to reconcile.'],t:[['PDF to Word or Excel','Tables come out as tables'],['Merge and split','Reorder pages by dragging'],['Sign and redact','Hide what others must not see'],['Read scanned pages','With the reader built into Windows']]},
-   {n:'Analyse and report',c:'#9D174D',s:'Answers in plain words, then a report you can present.',e:['Three years of shop sales','Total by branch and month, a Ghana regions map, and a PowerPoint for Monday.'],t:[['Ask in Plain Words','“Total sales by branch”'],['Pivot & Group','Totals without formulas'],['Statistics','Results explained in sentences'],['Report Builder','PDF, PowerPoint or web page']]},
-   {n:'SQL and databases',c:'#4338CA',s:'Query files and databases together, read-only and safe.',e:['Two branch databases','A data dictionary of every table, and the 14 columns that differ between them.'],t:[['SQL Workbench','Join files and tables with SQL'],['Data Dictionary','Every column described'],['Compare Databases','Tables and columns side by side'],['Scheduled checks','Quality checks on a timetable']]},
-   {n:'Automate and share',c:'#C8442F',s:'Save a job once; it runs again on its own and sends the result.',e:['Monthly sales check','Runs every 1st of the month at 7:00 and emails the report to the manager.'],t:[['Saved Jobs','Run the same steps every month'],['Schedules and folders','When a new file lands, it runs'],['Email It','Send any result from DataClerk'],['Team folder','Shared jobs, one log per person']]}
+   {k:'Check & clean',n:'Check and clean',c:'#0F766E',s:'Score a file from A to D, list every problem, and fix it in a new copy.',e:['Staff list with 2,400 rows','Grade B: 38 phone numbers too short, 12 Ghana Card numbers in the wrong format, 4 people listed twice.'],t:[['Data Quality Check','Score a file and list every problem'],['Clean & Validate','Fix names, phones, dates and IDs'],['Find Duplicates','Even with different spellings'],['Protect & Share','Hide personal data before a file leaves']]},
+   {k:'Reconcile',n:'Reconcile',c:'#12865B',s:'Match two lists and explain every difference, from bank statements to mobile money.',e:['Cash book and the bank PDF','Reconciled to 0.00: 3 unpresented cheques, 2 lodgements in transit, a double SMS fee.'],t:[['Bank Reconciliation','Excel or the PDF the bank emails'],['Mobile money','MTN, Telecel and AT wallets'],['Reconcile Amounts','Billed against paid, by key'],['Compare Files','What was added, removed or changed']]},
+   {k:'Payroll',n:'Payroll and budgets',c:'#B4500A',s:'Check PAYE and SSNIT, make payslips, and keep spending inside the budget.',e:['November payroll','2 PAYE amounts off by more than GH₵ 1, the GRA Schedule A ready to file, 40 payslips emailed.'],t:[['Payroll Check','PAYE and SSNIT against GRA rates'],['GRA PAYE return','Schedule A from the payroll'],['Payslips','One PDF per worker, emailed'],['Budget vs Actual','With a forecast for the coming months']]},
+   {k:'Audit',n:'Audit',c:'#7A2DD6',s:'The tests auditors run every year, repeatable and on record.',e:['Supplier invoices','19 missing invoice numbers, 6 repeated, 45 amounts split just under GH₵ 5,000.'],t:[['Audit Tests','Gaps, ageing, sampling, Benford'],['Findings Report','Monthly charts in one PDF'],['Dashboard','Every saved job at a glance'],['Audit Log','A tamper-evident record of files']]},
+   {k:'Documents',n:'Documents',c:'#0E7490',s:'35 PDF and Office tools that never upload a file.',e:['A 60-page bank statement PDF','Turned into an Excel table, one row per transaction, ready to reconcile.'],t:[['PDF to Word or Excel','Tables come out as tables'],['Merge and split','Reorder pages by dragging'],['Sign and redact','Hide what others must not see'],['Read scanned pages','With the reader built into Windows']]},
+   {k:'Analyse',n:'Analyse and report',c:'#9D174D',s:'Answers in plain words, then a report you can present.',e:['Three years of shop sales','Total by branch and month, a Ghana regions map, and a PowerPoint for Monday.'],t:[['Ask in Plain Words','“Total sales by branch”'],['Pivot & Group','Totals without formulas'],['Statistics','Results explained in sentences'],['Report Builder','PDF, PowerPoint or web page']]},
+   {k:'Databases',n:'SQL and databases',c:'#4338CA',s:'Query files and databases together, read-only and safe.',e:['Two branch databases','A data dictionary of every table, and the 14 columns that differ between them.'],t:[['SQL Workbench','Join files and tables with SQL'],['Data Dictionary','Every column described'],['Compare Databases','Tables and columns side by side'],['Scheduled checks','Quality checks on a timetable']]},
+   {k:'Automate',n:'Automate and share',c:'#C8442F',s:'Save a job once; it runs again on its own and sends the result.',e:['Monthly sales check','Runs every 1st of the month at 7:00 and emails the report to the manager.'],t:[['Saved Jobs','Run the same steps every month'],['Schedules and folders','When a new file lands, it runs'],['Email It','Send any result from DataClerk'],['Team folder','Shared jobs, one log per person']]}
   ];
   var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   G.forEach(function(g,i){
     var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.id='tab'+i;
-    b.setAttribute('aria-controls','panel'+i);b.style.setProperty('--c',g.c);b.innerHTML='<i></i>'+esc(g.n);
+    b.setAttribute('aria-controls','panel'+i);b.style.setProperty('--c',g.c);b.innerHTML='<i></i>'+esc(g.k);
     b.addEventListener('click',function(){select(i,true)});tabs.appendChild(b);
     var p=document.createElement('div');p.className='panel';p.id='panel'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab'+i);p.style.setProperty('--c',g.c);
     p.innerHTML='<div><h3>'+esc(g.n)+'</h3><p class="say">'+esc(g.s)+'</p><div class="eg"><b>Example: '+esc(g.e[0])+'</b>'+esc(g.e[1])+'</div></div><ul class="tool-list">'+g.t.map(function(t){return '<li><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></li>'}).join('')+'</ul>';
