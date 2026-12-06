@@ -91,7 +91,24 @@ export function calculatePerson(person, monthIso) {
     ssnit: worker, tier3: r2(tier3), chargeable, paye: tax, bonusTax, overtimeTax: otTax, other: r2(other),
     deductions, net: r2(gross - deductions), employerSsnit: employer, tier1, tier2,
     resident: nonResident ? "No (25% flat)" : "Yes",
+    ...paidCheck(person, { ssnit: worker, paye: totalTax, net: r2(gross - deductions) }),
   };
+}
+
+// What payroll actually deducted / paid (when the imported sheet has those columns) against the worked-out figures.
+function paidCheck(person, mine) {
+  const out = {};
+  const problems = [];
+  for (const [key, label] of [["ssnit", "SSNIT"], ["paye", "PAYE"], ["net", "Net pay"]]) {
+    const paid = person["paid_" + key];
+    if (paid === undefined || paid === null || paid === "") continue;
+    const value = r2(num(paid));
+    out["paid_" + key] = value;
+    out["diff_" + key] = r2(value - mine[key]);
+    if (Math.abs(value - mine[key]) > 1) problems.push(`${label} ${value > mine[key] ? "+" : ""}${r2(value - mine[key]).toFixed(2)}`);
+  }
+  if (Object.keys(out).length) out.check = problems.join(", ") || "OK";
+  return out;
 }
 
 export function calculate(staff, monthIso) {
@@ -116,6 +133,9 @@ const ROLES = {
   email: /e-?mail/i,
   phone: /phone|mobile|momo|contact/i,
   resident: /resid|non[- ]?resident/i,
+  paid_ssnit: /ssnit|social\s*security|5\.5/i,
+  paid_paye: /paye|income\s*tax|^tax$|tax\s*deducted/i,
+  paid_net: /net\s*(pay|salary|amount)?$|take\s*home/i,
 };
 const ALLOWANCE = /allowance|transport|rent|housing|risk|fuel|responsib|utility|meal|duty/i;
 const OTHER = /loan|advance|union|dues|welfare|insurance|other\s*deduction|staff\s*credit|canteen/i;
@@ -126,8 +146,10 @@ export function staffFromRows(rows) {
   const columns = Object.keys(rows[0]);
   const found = {};
   const used = new Set();
-  for (const role of ["basic", "bonus", "overtime", "tier3", "name", "staffId", "email", "phone", "resident"]) {
-    const column = columns.find((c) => !used.has(c) && ROLES[role].test(c));
+  for (const role of ["basic", "bonus", "overtime", "tier3", "name", "staffId", "email", "phone", "resident", "paid_ssnit", "paid_paye", "paid_net"]) {
+    const column = columns.find((c) => !used.has(c) && ROLES[role].test(c)
+      && !(role === "paid_ssnit" && /employer|13|tier\s*2/i.test(c)) && !(role === "paid_net" && /gross/i.test(c))
+      && !(role.startsWith("paid_") && /number|no\.?$|\bid\b|code/i.test(c)));
     if (column) { found[role] = column; used.add(column); }
   }
   found.allowances = columns.filter((c) => !used.has(c) && ALLOWANCE.test(c) && !PAID.test(c));
@@ -140,6 +162,7 @@ export function staffFromRows(rows) {
     bonus: num(row[found.bonus]), overtime: num(row[found.overtime]), tier3: num(row[found.tier3]),
     other: found.other.reduce((t, c) => t + num(row[c]), 0),
     resident: found.resident ? String(row[found.resident] ?? "") : "",
+    ...Object.fromEntries(["paid_ssnit", "paid_paye", "paid_net"].filter((k) => found[k]).map((k) => [k, row[found[k]]])),
   })).filter((p) => p.name || p.staffId || p.basic);
   return { staff, found };
 }

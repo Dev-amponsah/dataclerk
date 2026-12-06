@@ -154,7 +154,46 @@ export function tools(PDFLib) {
     return results;
   }
 
-  return { payslip, lockPdf, picturesToPdf, mergePdfs, splitPdf, pageCount };
+  /** A sheet as a tidy PDF table: landscape A4, header on every page, long text shortened. */
+  async function tablePdf(title, columns, rows) {
+    const doc = await PDFDocument.create();
+    const regular = await doc.embedFont(StandardFonts.Helvetica), bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    const size = [A4[1], A4[0]], margin = 36, usable = size[0] - 2 * margin, fs = 8, rowH = 14;
+    const cell = (v) => safe(v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === "number" ? money(v).replace(/\.00$/, Number.isInteger(v) ? "" : ".00") : v ?? "");
+    const natural = columns.map((c) => Math.min(Math.max(bold.widthOfTextAtSize(safe(c), fs),
+      ...rows.slice(0, 200).map((r) => regular.widthOfTextAtSize(cell(r[c]), fs))) + 10, 220));
+    const total = natural.reduce((a, b) => a + b, 0);
+    const widths = natural.map((w) => (total > usable ? w * usable / total : w));
+    const fit = (t, w, font) => { if (font.widthOfTextAtSize(t, fs) <= w - 6) return t; while (t.length > 1 && font.widthOfTextAtSize(t + "…", fs) > w - 6) t = t.slice(0, -1); return t + "..."; };
+    let page, y, n = 0;
+    const header = () => {
+      page = doc.addPage(size); n++;
+      y = size[1] - margin;
+      page.drawText(safe(title), { x: margin, y, size: 12, font: bold, color: colour(DARK) });
+      page.drawText(`Page ${n}`, { x: size[0] - margin - 40, y, size: 8, font: regular, color: colour(GREY) });
+      y -= 22;
+      page.drawRectangle({ x: margin, y: y - 4, width: usable, height: rowH, color: colour(SOFT) });
+      let x = margin;
+      columns.forEach((c, i) => { page.drawText(fit(safe(c), widths[i], bold), { x: x + 3, y, size: fs, font: bold }); x += widths[i]; });
+      y -= rowH;
+    };
+    header();
+    for (const r of rows) {
+      if (y < margin) header();
+      let x = margin;
+      columns.forEach((c, i) => {
+        const t = fit(cell(r[c]), widths[i], regular);
+        const isNum = typeof r[c] === "number";
+        page.drawText(t, { x: isNum ? x + widths[i] - 3 - regular.widthOfTextAtSize(t, fs) : x + 3, y, size: fs, font: regular });
+        x += widths[i];
+      });
+      page.drawLine({ start: { x: margin, y: y - 4 }, end: { x: margin + usable, y: y - 4 }, thickness: 0.3, color: colour(LINE) });
+      y -= rowH;
+    }
+    return doc.save();
+  }
+
+  return { payslip, lockPdf, picturesToPdf, mergePdfs, splitPdf, pageCount, tablePdf };
 }
 
 export function parsePages(text, count) {

@@ -3,10 +3,12 @@ import { calculate, calculatePerson, staffFromRows, RATES } from "./payroll.js";
 import { tools, money, randomText } from "./pdfs.js";
 import * as ed from "./lib/ed25519.js";
 import * as mail from "./mail.js";
+import { initTools, wireResultButtons, readTables, excelFile, csvFile } from "./tools-ui.js";
 
-export const VERSION = "1.2.0";
+export const VERSION = "1.3.0";
 // What changed, shown once after an update (newest first). Add a line for every new version.
 const WHATS_NEW = [
+  ["1.3.0", "New Tools tab: Check & Fix, Find Duplicates, Totals & Chart, Filter, Look Up, Stack, Split, Bank & MoMo Reconciliation, Reconcile Amounts, Budget vs Actual and Hide Personal Details. Convert can now do Excel ↔ CSV, Excel to PDF, and zip / unzip. Payroll now checks what was actually paid."],
   ["1.2.0", "DataClerk now tells you when a new version is ready – press Update now and it is done in a second."],
   ["1.1.0", "Email each person their own payslip from your Microsoft account – with a test to yourself first, and “Send the rest again” if some do not go."],
 ];
@@ -24,12 +26,12 @@ let pdf = null;
 const pdfTools = () => (pdf ??= tools(window.PDFLib));
 
 // ------------------------------------------------------------------ navigation
-const SCREENS = ["payroll", "convert", "passwords", "more"];
+const SCREENS = ["payroll", "tools", "convert", "passwords", "more"];
 function show(screen) {
   if (!SCREENS.includes(screen)) screen = "payroll";
   $$(".screen").forEach((s) => (s.hidden = s.id !== screen));
   $$(".tabs button").forEach((b) => b.setAttribute("aria-current", b.dataset.go === screen ? "page" : "false"));
-  $("#title").textContent = { payroll: "Payroll & payslips", convert: "Convert PDFs", passwords: "Password Book", more: "More" }[screen];
+  $("#title").textContent = { payroll: "Payroll & payslips", tools: "Tools", convert: "Convert", passwords: "Password Book", more: "More" }[screen];
   if (location.hash !== "#" + screen) history.replaceState(null, "", "#" + screen);
   window.scrollTo(0, 0);
   if (screen === "passwords") renderBook();
@@ -204,6 +206,13 @@ function runPayroll() {
     `<li><span><b>${esc(p.name || p.staffId)}</b><small>Gross ${money(p.gross)} · SSNIT ${money(p.ssnit)} · PAYE ${money(p.paye + p.bonusTax + p.overtimeTax)}</small></span>
      <span class="net">${money(p.net)}<small>net</small></span></li>`).join("");
   $("#schedule").textContent = `${monthWords()} · ${lastRun.schedule} · ${t.employees} people`;
+  const checked = lastRun.people.filter((p) => p.check);
+  const off = checked.filter((p) => p.check !== "OK");
+  $("#paid-check").hidden = !checked.length;
+  $("#paid-check").innerHTML = !checked.length ? "" : off.length
+    ? `<b class="bad">${off.length} of ${checked.length} people were not paid what the rules give</b> (difference over GHS 1):<ul>${off.slice(0, 30).map((p) =>
+        `<li>${esc(p.name || p.staffId)} – ${esc(p.check)}</li>`).join("")}</ul><p class="note">+ means more was deducted or paid than it should be. Save as Excel to see every figure.</p>`
+    : `<b class="good">✓ What was paid matches the rules for all ${checked.length} people</b> (within GHS 1).`;
   $("#results").hidden = false;
   $("#slips").hidden = true;
   slipFiles = [];
@@ -326,7 +335,9 @@ function saveResults() {
     Allowances: p.allowances, Bonus: p.bonus, Overtime: p.overtime, "Gross Pay": p.gross, "SSNIT (5.5%)": p.ssnit,
     "Chargeable Income": p.chargeable, PAYE: p.paye, "Bonus Tax": p.bonusTax, "Overtime Tax": p.overtimeTax,
     "Tier 3 (employee)": p.tier3, "Other Deductions": p.other, "Total Deductions": p.deductions, "Net Pay": p.net,
-    "Employer SSNIT (13%)": p.employerSsnit, "Tier 1 to SSNIT (13.5%)": p.tier1, "Tier 2 (5%)": p.tier2, Email: p.email, Phone: p.phone }));
+    "Employer SSNIT (13%)": p.employerSsnit, "Tier 1 to SSNIT (13.5%)": p.tier1, "Tier 2 (5%)": p.tier2, Email: p.email, Phone: p.phone,
+    ...(p.check ? { "SSNIT Paid": p.paid_ssnit, "SSNIT Difference": p.diff_ssnit, "PAYE Paid": p.paid_paye, "PAYE Difference": p.diff_paye,
+                    "Net Paid": p.paid_net, "Net Difference": p.diff_net, Check: p.check } : {}) }));
   const book = window.XLSX.utils.book_new();
   window.XLSX.utils.book_append_sheet(book, window.XLSX.utils.json_to_sheet(rows), "Payroll");
   const t = lastRun.totals;
@@ -341,7 +352,7 @@ function saveResults() {
 // ------------------------------------------------------------------ convert
 async function convert(kind) {
   if (!canSave()) return;
-  const card = $(`#c-${kind}`);
+  const card = $(`#c-${{ tocsv: "excel", toxlsx: "excel", topdf: "excel", zip: "zip", unzip: "zip" }[kind] || kind}`);
   const input = $("input[type=file]", card);
   const files = [...input.files];
   const out = $(".out", card);
@@ -358,6 +369,24 @@ async function convert(kind) {
     } else if (kind === "split") {
       const parts = await pdfTools().splitPdf(await readBytes(files[0]), $("[name=pages]", card).value);
       made = parts.map((p) => ({ name: `${stem} - pages ${p.pages.length > 1 ? p.pages[0] + "-" + p.pages.at(-1) : p.pages[0]}.pdf`, bytes: p.bytes }));
+    } else if (kind === "tocsv" || kind === "toxlsx" || kind === "topdf") {
+      const tables = await readTables(files[0]);
+      if (!tables.length) return toast("That file has no rows.");
+      if (kind === "tocsv") made = tables.map((t) => csvFile(t, tables.length > 1 ? `${stem} - ${t.sheet}` : stem));
+      else if (kind === "toxlsx") made = [excelFile(tables, stem)];
+      else for (const t of tables) made.push({ name: cleanName(tables.length > 1 ? `${stem} - ${t.sheet}` : stem) + ".pdf",
+        bytes: await pdfTools().tablePdf(tables.length > 1 ? `${stem} – ${t.sheet}` : stem, t.columns, t.rows) });
+    } else if (kind === "zip") {
+      const entries = {};
+      for (const f of files) entries[f.name in entries ? `${f.name.replace(/(\.[^.]+)?$/, ` (${Object.keys(entries).length + 1})$1`)}` : f.name] = await readBytes(f);
+      made = [{ name: (files.length === 1 ? stem : `${stem} and ${files.length - 1} more`) + ".zip", bytes: window.fflate.zipSync(entries, { level: 6 }), type: "application/zip" }];
+    } else if (kind === "unzip") {
+      let entries;
+      try { entries = window.fflate.unzipSync(await readBytes(files[0])); }
+      catch (e) { return toast(/encrypt|password/i.test(String(e)) ? "That zip has a password – open it with the Windows app." : "That is not a zip file this app can open.", 6000); }
+      made = Object.entries(entries).filter(([n, b]) => !n.endsWith("/") && !/^__MACOSX\//.test(n) && b.length)
+        .map(([n, b]) => ({ name: n.split("/").pop(), bytes: b, type: "application/octet-stream" }));
+      if (!made.length) return toast("The zip is empty.");
     } else if (kind === "lock") {
       const password = $("[name=password]", card).value;
       if (password.length < 4) return toast("Type a password of at least 4 characters.");
@@ -489,6 +518,8 @@ export function start() {
   $("#mail-send").onclick = () => sendMails(false);
   $("#clear-staff").onclick = () => { if (confirm("Remove every person from this device?")) { staff = []; saveStaff(); } };
   $$("[data-convert]").forEach((b) => (b.onclick = () => convert(b.dataset.convert)));
+  initTools({ deliver, canSave, toast, cleanName });
+  wireResultButtons();
 
   $("#book-create").onsubmit = async (e) => {
     e.preventDefault();

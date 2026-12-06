@@ -18,6 +18,7 @@
   --head:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--text:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.screen{scroll-margin-top:90px}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.5 var(--text);color:var(--body);background:var(--page);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0;line-height:1.2}
@@ -86,13 +87,35 @@ textarea{width:100%;font:15px/1.45 var(--text);padding:10px 12px;border:1px soli
 .linkish{all:unset;color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline}
 #mail-log li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 #mail-log .ok{color:#12865B;font-weight:600}#mail-log .bad{color:var(--red);font-weight:600}
+#tool-list h3.group{font-size:13px;color:var(--muted);text-transform:none;margin:18px 4px 8px;font-weight:700}
+#tool-list h3.group:first-child{margin-top:2px}
+.toolcard{all:unset;box-sizing:border-box;display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px;cursor:pointer}
+.toolcard b{display:block;font:700 16px var(--head);color:var(--ink)}
+.toolcard small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.toolcard:focus-visible{outline:3px solid var(--coral)}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0 0;padding:8px 12px 12px}
+legend{font-size:14px;font-weight:600;color:var(--ink);padding:0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;margin:0;font-weight:500}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{padding:7px 12px;border:1px solid #C9D6D3;border-radius:999px;font-size:14px;background:#fff}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--coral)}
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cond input{grid-column:span 1}
+#result-lines p{margin:6px 0;font-size:15px}
+.good{color:#12865B;font-weight:700}.bad{color:var(--red);font-weight:700}
+#result-chart svg{margin:10px 0;max-width:100%}
+#result-table table{font-size:13px}#result-table th,#result-table td{white-space:nowrap}
+.paidbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 12px;font-size:14.5px}
+.paidbox ul{margin:6px 0 0 18px;list-style:disc}
 .warn{background:#FFF4E5;border:1px solid #F5D19A;border-radius:12px;padding:10px 12px;font-size:14px;color:#5C3B00}
 .desk li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
 .desk li b{color:var(--ink)}
 .desk .tag{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;height:fit-content}
 .tag.yes{background:var(--mint);color:var(--deep)}.tag.no{background:#EEF1F0;color:var(--muted)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav.tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;
   font:600 12px var(--text);color:var(--muted)}
 nav.tabs button[aria-current=page]{color:var(--teal);background:var(--mint)}
@@ -159,6 +182,7 @@ dialog form{padding:18px}
     <h2>The pay</h2>
     <p class="lead" id="schedule"></p>
     <div class="tiles" id="tiles"></div>
+    <div id="paid-check" class="paidbox" hidden></div>
     <ul id="pay-list"></ul>
     <label class="check" style="margin-top:14px"><input type="checkbox" id="lock-slips" checked> Lock each payslip with the person's Staff ID (AES-256)</label>
     <div class="row-btns">
@@ -191,6 +215,33 @@ dialog form{padding:18px}
   </div>
 </section>
 
+<!-- ============================================================ TOOLS -->
+<section class="screen" id="tools" hidden>
+  <div id="tool-list"></div>
+  <div id="tool-panel" hidden>
+    <button class="btn ghost small" id="tool-back">‹ All tools</button>
+    <div class="card">
+      <h2 id="tool-title"></h2>
+      <p class="lead" id="tool-about"></p>
+      <div id="tool-files"></div>
+      <div id="tool-options"></div>
+      <div class="row-btns"><button class="btn primary" id="tool-run" disabled>Go</button></div>
+    </div>
+    <div class="card" id="tool-result" hidden>
+      <h2>Result</h2>
+      <div id="result-lines"></div>
+      <div id="result-chart"></div>
+      <div id="result-table"></div>
+      <div class="row-btns">
+        <button class="btn primary" id="result-save">Save or share as Excel</button>
+        <button class="btn" id="result-csv">CSV</button>
+        <button class="btn" id="result-chart-save" hidden>Share the chart</button>
+      </div>
+      <p class="note">Nothing in your file is changed – the result is a new file.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ CONVERT -->
 <section class="screen" id="convert" hidden>
   <div class="card" id="c-photos">
@@ -213,6 +264,20 @@ dialog form{padding:18px}
     <input type="file" accept="application/pdf">
     <label>Pages<input name="pages" placeholder="Every page on its own" inputmode="numeric"></label>
     <div class="row-btns"><button class="btn primary" data-convert="split">Take out the pages</button></div>
+    <ul class="out" hidden></ul>
+  </div>
+  <div class="card" id="c-excel">
+    <h2>Excel and CSV</h2>
+    <p class="lead">Excel to CSV (for uploads to GRA, banks and other systems), CSV to Excel, or a sheet as a neat PDF to print or send.</p>
+    <input type="file" accept=".xlsx,.xls,.csv,.ods">
+    <div class="row-btns"><button class="btn" data-convert="tocsv">To CSV</button><button class="btn" data-convert="toxlsx">To Excel</button><button class="btn primary" data-convert="topdf">To PDF</button></div>
+    <ul class="out" hidden></ul>
+  </div>
+  <div class="card" id="c-zip">
+    <h2>Zip and unzip</h2>
+    <p class="lead">Put several files into one zip to send, or take the files out of a zip you received. (Zips with a password: use the Windows app.)</p>
+    <input type="file" multiple>
+    <div class="row-btns"><button class="btn primary" data-convert="zip">Make a zip</button><button class="btn" data-convert="unzip">Take files out</button></div>
     <ul class="out" hidden></ul>
   </div>
   <div class="card" id="c-lock">
@@ -309,6 +374,7 @@ dialog form{padding:18px}
 
 <nav class="tabs" aria-label="Sections">
   <button data-go="payroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h4M16 10h1M16 14h1"/></svg>Payroll</button>
+  <button data-go="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Tools</button>
   <button data-go="convert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M12 11v6"/></svg>Convert</button>
   <button data-go="passwords"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Passwords</button>
   <button data-go="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
