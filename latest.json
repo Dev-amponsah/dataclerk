@@ -1,5 +1,5 @@
 {
-  "version": "1.49.0",
+  "version": "1.50.0",
   "url": "https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe",
-  "notes": "Password Book: every password you lock a file with, saved with the file's name and who you sent it to, opened with one master password."
+  "notes": "After every update DataClerk now shows what changed (About → What's New)."
 }
