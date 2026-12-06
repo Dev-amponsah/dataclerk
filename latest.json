@@ -1,5 +1,5 @@
 {
-  "version": "1.48.0",
+  "version": "1.49.0",
   "url": "https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe",
-  "notes": "Simpler expert tools: write SQL from plain words, ready-made questions in Statistics and Predict. Audit Log: history of a file, departments and teams."
+  "notes": "Password Book: every password you lock a file with, saved with the file's name and who you sent it to, opened with one master password."
 }
