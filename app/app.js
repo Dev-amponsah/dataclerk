@@ -4,7 +4,12 @@ import { tools, money, randomText } from "./pdfs.js";
 import * as ed from "./lib/ed25519.js";
 import * as mail from "./mail.js";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
+// What changed, shown once after an update (newest first). Add a line for every new version.
+const WHATS_NEW = [
+  ["1.2.0", "DataClerk now tells you when a new version is ready – press Update now and it is done in a second."],
+  ["1.1.0", "Email each person their own payslip from your Microsoft account – with a test to yourself first, and “Send the rest again” if some do not go."],
+];
 const PUBLIC_KEY = "vghYp-n1UvszkrNfeQme8sRBJxrfP6zceS4OazdTG08";      // same as the Windows app
 const TRIAL_DAYS = 14;
 const $ = (s, root = document) => root.querySelector(s);
@@ -428,6 +433,30 @@ function renderBook() {
   }));
 }
 
+// ------------------------------------------------------------------ updates: the app checks when it opens and every hour
+function watchForUpdates() {
+  if (!("serviceWorker" in navigator)) return;
+  const offer = (worker) => {
+    const bar = $("#update-bar");
+    bar.hidden = false;
+    $("#update-now").onclick = () => { $("#update-now").disabled = true; worker.postMessage("update-now"); };
+  };
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloading) { reloading = true; location.reload(); } });
+  navigator.serviceWorker.register("sw.js").then((reg) => {
+    if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    reg.addEventListener("updatefound", () => {
+      const worker = reg.installing;
+      worker?.addEventListener("statechange", () => {
+        if (worker.state === "installed" && navigator.serviceWorker.controller) offer(worker);
+      });
+    });
+    const check = () => navigator.onLine && reg.update().catch(() => {});
+    setInterval(check, 60 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && check());
+  }).catch(() => {});
+}
+
 // ------------------------------------------------------------------ start
 export function start() {
   monthInput().value = store.get("month") || new Date().toISOString().slice(0, 7);
@@ -523,5 +552,11 @@ export function start() {
   let installPrompt = null;
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; $("#install").hidden = false; });
   $("#install").onclick = async () => { if (installPrompt) { installPrompt.prompt(); installPrompt = null; $("#install").hidden = true; } };
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  watchForUpdates();
+  const seen = store.get("version");
+  if (seen && seen !== VERSION) {
+    const news = WHATS_NEW.filter(([v]) => v > seen).map(([v, t]) => `• ${t}`).join("\n");
+    if (news) setTimeout(() => alert(`DataClerk is updated to ${VERSION}.\n\nWhat's new:\n${news}`), 600);
+  }
+  store.set("version", VERSION);
 }
