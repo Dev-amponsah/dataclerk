@@ -6,7 +6,7 @@
 <title>DataClerk – payroll, payslips and PDFs on your phone</title>
 <meta name="description" content="DataClerk on your phone, tablet or Mac: Ghana payroll and payslips, PDF tools and a Password Book. Works offline; nothing is uploaded.">
 <meta name="theme-color" content="#0B4F4A">
-<meta name="app-version" content="1.3.1">
+<meta name="app-version" content="1.3.2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -141,6 +141,24 @@ dialog form{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<script>
+  // Always run the newest version: a new version waiting in the background takes over at once and the page reloads.
+  (function () {
+    if (!("serviceWorker" in navigator)) return;
+    var reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (!reloading) { reloading = true; location.reload(); } });
+    function take(worker) { if (worker && navigator.serviceWorker.controller) worker.postMessage("update-now"); }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) return;
+      take(reg.waiting);
+      reg.addEventListener("updatefound", function () {
+        var w = reg.installing;
+        if (w) w.addEventListener("statechange", function () { if (w.state === "installed") take(w); });
+      });
+      reg.update().catch(function () {});
+    });
+  })();
+</script>
 <script src="lib/pdf-lib.min.js" defer></script>
 <script src="lib/xlsx.mini.min.js" defer></script>
 <script src="lib/fflate.min.js" defer></script>

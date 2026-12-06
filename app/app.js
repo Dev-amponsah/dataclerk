@@ -5,10 +5,10 @@ import * as ed from "./lib/ed25519.js";
 import * as mail from "./mail.js";
 import { initTools, wireResultButtons, readTables, excelFile, csvFile } from "./tools-ui.js";
 
-export const VERSION = "1.3.1";
+export const VERSION = "1.3.2";
 // What changed, shown once after an update (newest first). Add a line for every new version.
 const WHATS_NEW = [
-  ["1.3.1", "Opening the app always loads the newest version when you are online, so every tab works straight after an update."],
+  ["1.3.2", "Updates now install by themselves the moment you open the app – no button to press, and every tab works straight away."],
   ["1.3.0", "New Tools tab: Check & Fix, Find Duplicates, Totals & Chart, Filter, Look Up, Stack, Split, Bank & MoMo Reconciliation, Reconcile Amounts, Budget vs Actual and Hide Personal Details. Convert can now do Excel ↔ CSV, Excel to PDF, and zip / unzip. Payroll now checks what was actually paid."],
   ["1.2.0", "DataClerk now tells you when a new version is ready – press Update now and it is done in a second."],
   ["1.1.0", "Email each person their own payslip from your Microsoft account – with a test to yourself first, and “Send the rest again” if some do not go."],
@@ -470,7 +470,7 @@ function watchForUpdates() {
   const pageVersion = document.querySelector('meta[name="app-version"]')?.content;
   const behind = pageVersion && pageVersion !== VERSION;
   const offer = (worker) => {
-    if (behind) { worker.postMessage("update-now"); return; }
+    if (behind || navigator.serviceWorker.controller) { worker.postMessage("update-now"); return; }
     const bar = $("#update-bar");
     bar.hidden = false;
     $("#update-now").onclick = () => { $("#update-now").disabled = true; worker.postMessage("update-now"); };
