@@ -1,5 +1,5 @@
 {
-  "version": "1.50.0",
+  "version": "1.51.0",
   "url": "https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe",
-  "notes": "After every update DataClerk now shows what changed (About → What's New)."
+  "notes": "Safer payslips: lock each payslip with the person's own password (Staff ID, Ghana Card), add your logo, and resend only the emails that did not go."
 }
