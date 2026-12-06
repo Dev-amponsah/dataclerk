@@ -1,7 +1,7 @@
 // DataClerk web app – works offline: every file of the app is kept on the device; new versions replace them.
-const CACHE = "dataclerk-app-1.0.0";
+const CACHE = "dataclerk-app-1.1.0";
 const FILES = ["./", "index.html", "app.js", "payroll.js", "pdfs.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
-  "icon-maskable-192.png", "icon-maskable-512.png", "lib/pdf-lib.min.js", "lib/xlsx.mini.min.js", "lib/fflate.min.js", "lib/ed25519.js"];
+  "icon-maskable-192.png", "icon-maskable-512.png", "lib/pdf-lib.min.js", "lib/xlsx.mini.min.js", "lib/fflate.min.js", "lib/ed25519.js", "lib/msal-browser.min.js", "mail.js"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys()
   .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

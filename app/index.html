@@ -79,6 +79,12 @@ th.num,td.num{text-align:right}
 .entry div:first-child{display:flex;flex-direction:column;min-width:0}
 .secret{font:15px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);margin-top:4px;word-break:break-all}
 .acts{display:flex;gap:6px;align-items:center}
+.mailbox{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.mailbox h3{font-size:16px}
+textarea{width:100%;font:15px/1.45 var(--text);padding:10px 12px;border:1px solid #C9D6D3;border-radius:10px;color:var(--ink);resize:vertical}
+.linkish{all:unset;color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline}
+#mail-log li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+#mail-log .ok{color:#12865B;font-weight:600}#mail-log .bad{color:var(--red);font-weight:600}
 .warn{background:#FFF4E5;border:1px solid #F5D19A;border-radius:12px;padding:10px 12px;font-size:14px;color:#5C3B00}
 .desk li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
 .desk li b{color:var(--ink)}
@@ -158,6 +164,24 @@ dialog form{padding:18px}
       <ul id="slip-list"></ul>
       <div class="row-btns"><button class="btn coral" id="share-all">Share or save all</button></div>
       <p class="note">Share sends a payslip straight to WhatsApp, email or Drive. Tell staff once: “the password is your Staff ID”.</p>
+    </div>
+    <div id="mail-box" class="mailbox">
+      <h3>Email each person their own payslip</h3>
+      <p class="note" id="mail-who"></p>
+      <div id="mail-out">
+        <button class="btn primary" id="ms-in">Sign in with Microsoft</button>
+        <p class="note">Outlook.com, Hotmail or Microsoft 365. You sign in on Microsoft's own page – DataClerk never sees your password. Signing in needs the internet; the page comes back here afterwards.</p>
+      </div>
+      <div id="mail-in" hidden>
+        <p class="note">Sending from <b id="ms-address"></b> · <button class="linkish" id="ms-out">Sign out</button></p>
+        <label for="mail-subject">Subject</label><input id="mail-subject">
+        <label for="mail-body">Message</label><textarea id="mail-body" rows="7"></textarea>
+        <p class="note">«Name», «Net Pay», «Pay Month», «Staff ID» and «Organisation» are filled in for each person.</p>
+        <div class="row-btns"><button class="btn" id="mail-test">Send a test to me</button><button class="btn primary" id="mail-send">Send to everyone</button></div>
+        <p class="note" id="mail-progress" hidden></p>
+        <ul id="mail-log"></ul>
+        <div class="row-btns"><button class="btn coral" id="mail-retry" hidden>Send the rest again</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -257,7 +281,7 @@ dialog form{padding:18px}
   </div>
   <div class="card">
     <h2>Privacy</h2>
-    <p class="note" style="margin-top:6px">Your staff list, payslips, PDFs and passwords never leave this device: there is no account and nothing is uploaded. Clearing this site's data in the browser removes them.</p>
+    <p class="note" style="margin-top:6px">Your staff list, payslips, PDFs and passwords stay on this device: there is no DataClerk account and nothing is uploaded – except the payslips you choose to email, which go from your own Microsoft account to each person. Clearing this site's data in the browser removes them.</p>
     <p class="note">DataClerk web app <span id="version"></span> · Made in Ghana · <a href="../">DataClerk website</a> · <a href="THIRD-PARTY.txt">Open-source parts</a></p>
   </div>
 </section>

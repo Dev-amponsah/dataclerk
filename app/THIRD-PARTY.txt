@@ -4,5 +4,6 @@ pdf-lib (@cantoo/pdf-lib) – MIT License – Copyright (c) 2019 Andrew Dillon a
 SheetJS Community Edition (xlsx) – Apache License 2.0 – Copyright (C) 2012-present SheetJS LLC
 fflate – MIT License – Copyright (c) 2023 Arjun Barrett
 noble-ed25519 – MIT License – Copyright (c) 2019 Paul Miller (paulmillr.com)
+MSAL.js (@azure/msal-browser) – MIT License – Copyright (c) Microsoft Corporation
 
 Full licence texts: https://opensource.org/license/mit and https://www.apache.org/licenses/LICENSE-2.0

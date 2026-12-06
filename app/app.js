@@ -2,8 +2,9 @@
 import { calculate, calculatePerson, staffFromRows, RATES } from "./payroll.js";
 import { tools, money, randomText } from "./pdfs.js";
 import * as ed from "./lib/ed25519.js";
+import * as mail from "./mail.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 const PUBLIC_KEY = "vghYp-n1UvszkrNfeQme8sRBJxrfP6zceS4OazdTG08";      // same as the Windows app
 const TRIAL_DAYS = 14;
 const $ = (s, root = document) => root.querySelector(s);
@@ -119,6 +120,8 @@ function resultList(target, files, note = "") {
 // ------------------------------------------------------------------ payroll
 let staff = store.get("staff", []);
 let lastRun = null;
+let slipFiles = [];
+let slipsLocked = false;
 const monthInput = () => $("#pay-month");
 const monthIso = () => (monthInput().value || new Date().toISOString().slice(0, 7)) + "-01";
 const monthWords = () => new Date(monthIso() + "T00:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
@@ -198,6 +201,8 @@ function runPayroll() {
   $("#schedule").textContent = `${monthWords()} · ${lastRun.schedule} · ${t.employees} people`;
   $("#results").hidden = false;
   $("#slips").hidden = true;
+  slipFiles = [];
+  renderMail();
   $("#results").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -225,6 +230,8 @@ async function makePayslips() {
     button.textContent = "Make payslips";
   }
   if (!files.length) return;
+  slipFiles = files;
+  slipsLocked = lock;
   resultList($("#slip-list"), files, lock ? "Each payslip opens with that person's Staff ID." : "");
   $("#slips").hidden = false;
   $("#share-all").onclick = async () => {
@@ -234,6 +241,78 @@ async function makePayslips() {
     } else await deliver(files);
   };
   toast(`${files.length} payslips made${lock ? ", each locked with the person's Staff ID" : ""}.`);
+  return files;
+}
+
+// ------------------------------------------------------------------ email the payslips (Microsoft account)
+const DEFAULT_SUBJECT = "Your payslip – «Pay Month»";
+const defaultBody = () => "Dear «Name»,\n\nPlease find attached your payslip for «Pay Month».\n\nNet pay: GHS «Net Pay»"
+  + ($("#lock-slips").checked ? "\n\nThe payslip is locked: its password is your Staff ID." : "") + "\n\nRegards,\n«Organisation»";
+let lastOutcomes = [];
+
+function renderMail() {
+  if (!lastRun) return;
+  const ready = lastRun.people.filter((p) => mail.validEmail(p.email)).length;
+  const total = lastRun.people.length;
+  $("#mail-who").textContent = ready ? `${ready} of ${total} people have an email address${ready < total ? " – the others are skipped" : ""}.`
+    : "Nobody in the staff list has an email address. Add an Email column to the Excel file (or edit each person).";
+  const signedIn = mail.signedInAddress();
+  $("#mail-out").hidden = !!signedIn;
+  $("#mail-in").hidden = !signedIn;
+  $("#ms-address").textContent = signedIn;
+  if (!$("#mail-subject").value) $("#mail-subject").value = store.get("mailSubject", DEFAULT_SUBJECT);
+  if (!$("#mail-body").value) $("#mail-body").value = store.get("mailBody", "") || defaultBody();
+  $("#mail-send").disabled = !ready;
+}
+
+function mailItems(people) {
+  const organisation = $("#org").value.trim();
+  return people.map((p) => {
+    const file = slipFiles.find((f) => f.person === p);
+    return { to: p.email, name: p.name, file, values: { name: p.name || p.staffId, "net pay": money(p.net), "pay month": monthWords(),
+      "staff id": p.staffId, organisation } };
+  });
+}
+
+async function sendMails(test) {
+  if (!lastRun || !canSave()) return;
+  if (!slipFiles.length && !(await makePayslips())) return;
+  const subject = $("#mail-subject").value.trim() || DEFAULT_SUBJECT, body = $("#mail-body").value;
+  store.set("mailSubject", subject); store.set("mailBody", body);
+  let people = lastRun.people.filter((p) => mail.validEmail(p.email));
+  if (test) {
+    const me = mail.signedInAddress();
+    const items = mailItems(people.slice(0, 1)).map((i) => ({ ...i, to: me }));
+    if (!items.length) return toast("Nobody has an email address to test with.");
+    const [result] = await mail.sendAll(items, "[Test] " + subject, body, () => {}, 0);
+    return toast(result.status === "Sent" ? `A test went to ${me} with ${items[0].file.name}. Check it (and spam), then send to everyone.`
+      : "The test was not sent: " + result.error, 7000);
+  }
+  if (!confirm(`Send ${people.length} email${people.length === 1 ? "" : "s"} now from ${mail.signedInAddress()}?\n\nEach person gets only their own payslip. Emails can't be called back.`)) return;
+  await runSend(mailItems(people), subject, body);
+}
+
+async function runSend(items, subject, body) {
+  const progress = $("#mail-progress");
+  progress.hidden = false;
+  $$("#mail-in button").forEach((b) => (b.disabled = true));
+  try {
+    const outcomes = await mail.sendAll(items, subject, body, (done, total) => (progress.textContent = `Sending ${done} of ${total}…`));
+    const keep = new Map(lastOutcomes.map((o) => [o.to + o.file.name, o]));
+    outcomes.forEach((o) => keep.set(o.to + o.file.name, o));
+    lastOutcomes = [...keep.values()];
+    const sent = lastOutcomes.filter((o) => o.status === "Sent").length, failed = lastOutcomes.filter((o) => o.status !== "Sent");
+    progress.textContent = `${sent} sent${failed.length ? `, ${failed.length} not sent` : ""}. The sent emails are in your Sent folder.`;
+    $("#mail-log").innerHTML = lastOutcomes.map((o) => `<li><span>${esc(o.name || o.to)}<br><small>${esc(o.to)}</small></span>
+      <span class="${o.status === "Sent" ? "ok" : "bad"}">${o.status === "Sent" ? "Sent" : "Not sent – " + esc(o.error)}</span></li>`).join("");
+    $("#mail-retry").hidden = !failed.length;
+    $("#mail-retry").onclick = () => runSend(failed, subject, body);
+  } catch (e) {
+    progress.textContent = e.message;
+  } finally {
+    $$("#mail-in button").forEach((b) => (b.disabled = false));
+    renderMail();
+  }
 }
 
 function saveResults() {
@@ -371,6 +450,14 @@ export function start() {
   $("#run-pay").onclick = runPayroll;
   $("#make-slips").onclick = makePayslips;
   $("#save-xlsx").onclick = saveResults;
+  $("#ms-in").onclick = async () => {
+    if (!navigator.onLine) return toast("Signing in needs the internet.");
+    store.set("afterSignIn", { month: monthInput().value });
+    try { await mail.signIn(); } catch (e) { toast(e.message, 6000); }
+  };
+  $("#ms-out").onclick = async () => { await mail.signOut(); renderMail(); };
+  $("#mail-test").onclick = () => sendMails(true);
+  $("#mail-send").onclick = () => sendMails(false);
   $("#clear-staff").onclick = () => { if (confirm("Remove every person from this device?")) { staff = []; saveStaff(); } };
   $$("[data-convert]").forEach((b) => (b.onclick = () => convert(b.dataset.convert)));
 
@@ -416,7 +503,22 @@ export function start() {
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
   renderStaff();
   licenceChip();
-  show(location.hash.slice(1) || "payroll");
+  const returning = /(^|[#&])(code|error|state)=/.test(location.hash) || store.get("afterSignIn");
+  const hasAccount = Object.keys(localStorage).some((k) => k.startsWith("msal.") || k.includes("login.windows.net") || k.includes("login.microsoftonline"));
+  show(returning ? "payroll" : (location.hash.slice(1) || "payroll"));
+  if (returning || hasAccount) {
+    mail.client().then(() => {
+      const back = store.get("afterSignIn");
+      store.del("afterSignIn");
+      if (back && staff.length) {
+        if (back.month) monthInput().value = back.month;
+        runPayroll();
+        if (mail.signedInAddress()) { toast(`Signed in as ${mail.signedInAddress()}. Check the message, then send.`); $("#mail-box").scrollIntoView(); }
+      }
+      if (/(^|[#&])(code|error|state)=/.test(location.hash)) history.replaceState(null, "", "#payroll");
+      renderMail();
+    }).catch(() => {});
+  }
 
   let installPrompt = null;
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; $("#install").hidden = false; });
