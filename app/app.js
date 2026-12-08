@@ -5,9 +5,10 @@ import * as ed from "./lib/ed25519.js";
 import * as mail from "./mail.js";
 import { initTools, wireResultButtons, readTables, excelFile, csvFile } from "./tools-ui.js";
 
-export const VERSION = "1.3.2";
+export const VERSION = "1.3.3";
 // What changed, shown once after an update (newest first). Add a line for every new version.
 const WHATS_NEW = [
+  ["1.3.3", "Clearer email messages: if your Microsoft account cannot send email (for example one made with a Gmail address), DataClerk now says so in plain words and tells you what to use instead."],
   ["1.3.2", "Updates now install by themselves the moment you open the app – no button to press, and every tab works straight away."],
   ["1.3.0", "New Tools tab: Check & Fix, Find Duplicates, Totals & Chart, Filter, Look Up, Stack, Split, Bank & MoMo Reconciliation, Reconcile Amounts, Budget vs Actual and Hide Personal Details. Convert can now do Excel ↔ CSV, Excel to PDF, and zip / unzip. Payroll now checks what was actually paid."],
   ["1.2.0", "DataClerk now tells you when a new version is ready – press Update now and it is done in a second."],
@@ -274,7 +275,8 @@ function renderMail() {
   const signedIn = mail.signedInAddress();
   $("#mail-out").hidden = !!signedIn;
   $("#mail-in").hidden = !signedIn;
-  $("#ms-address").textContent = signedIn;
+  $("#ms-address").textContent = signedIn + (signedIn && !mail.microsoftMailbox(signedIn)
+    ? " – note: Microsoft accounts made with a Gmail or Yahoo address usually have no Outlook mailbox and cannot send. Use an Outlook, Hotmail or work address." : "");
   if (!$("#mail-subject").value) $("#mail-subject").value = store.get("mailSubject", DEFAULT_SUBJECT);
   if (!$("#mail-body").value) $("#mail-body").value = store.get("mailBody", "") || defaultBody();
   $("#mail-send").disabled = !ready;

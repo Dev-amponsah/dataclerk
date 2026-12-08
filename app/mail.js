@@ -69,6 +69,22 @@ export const validEmail = (t) => /^[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}$/.test(Stri
 export const fill = (text, values) => String(text).replace(/«\s*([^»]+?)\s*»|\{\{\s*([^}]+?)\s*\}\}/g,
   (_m, a, b) => values[(a || b).toLowerCase()] ?? "");
 
+const NO_MAILBOX = "This Microsoft account has no Outlook mailbox, so it cannot send email. Sign out and sign in with an "
+  + "Outlook, Hotmail, Live or work (Microsoft 365) address – or add a free Outlook.com address to this account at account.microsoft.com.";
+
+/** Microsoft's error → plain words. */
+function plainError(status, error) {
+  const text = `${error?.code || ""} ${error?.message || ""}`;
+  if (/MailboxNotEnabled|mailbox is either inactive|MailboxNotFound|ResourceNotFound|not.*mailbox/i.test(text) || status === 404) return NO_MAILBOX;
+  if (/ErrorAccessDenied|Access is denied/i.test(text) || status === 403) return "Microsoft would not let this account send email. Sign out, sign in again and allow DataClerk to send email for you.";
+  if (/SendAsDenied|ErrorSubmissionQuota|quota|spam|suspicious|blocked/i.test(text)) return "Microsoft has stopped this account from sending for now (new or rarely used accounts are often limited). Check the account's inbox for a message from Microsoft, or try again tomorrow.";
+  if (status === 401) return "Your Microsoft sign-in has expired. Sign out and sign in again.";
+  return error?.message || `Microsoft said no (${status}).`;
+}
+
+/** True when the signed-in address is one Microsoft hosts mail for (others may have no mailbox). */
+export const microsoftMailbox = (address) => /@(outlook|hotmail|live|msn|passport)\./i.test(address || "") || !/@(gmail|googlemail|yahoo|ymail|icloud|me|aol|proton)\./i.test(address || "");
+
 async function sendOne(accessToken, message) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const response = await fetch("https://graph.microsoft.com/v1.0/me/sendMail", {
@@ -82,7 +98,7 @@ async function sendOne(accessToken, message) {
       continue;
     }
     const detail = await response.json().catch(() => ({}));
-    return detail?.error?.message || `Microsoft said no (${response.status}).`;
+    return plainError(response.status, detail?.error);
   }
   return "Microsoft is busy – try again in a few minutes.";
 }
