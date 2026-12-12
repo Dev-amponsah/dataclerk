@@ -117,7 +117,7 @@ export async function sendAll(items, subject, body, report = () => {}, pause = 1
         subject: fill(subject, item.values), body: { contentType: "Text", content: fill(body, item.values) },
         toRecipients: [{ emailAddress: { address: item.to.trim(), name: item.name || undefined } }],
         attachments: [{ "@odata.type": "#microsoft.graph.fileAttachment", name: item.file.name,
-                        contentType: "application/pdf", contentBytes: toBase64(item.file.bytes) }],
+                        contentType: item.file.type || "application/pdf", contentBytes: toBase64(item.file.bytes) }],
       });
     } catch (e) {
       error = navigator.onLine === false ? "No internet connection." : (e.message || "Could not reach Microsoft.");

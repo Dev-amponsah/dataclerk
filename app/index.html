@@ -6,7 +6,7 @@
 <title>DataClerk – payroll, payslips and PDFs on your phone</title>
 <meta name="description" content="DataClerk on your phone, tablet or Mac: Ghana payroll and payslips, PDF tools and a Password Book. Works offline; nothing is uploaded.">
 <meta name="theme-color" content="#0B4F4A">
-<meta name="app-version" content="1.3.3">
+<meta name="app-version" content="1.4.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -180,9 +180,26 @@ dialog form{padding:18px}
       <div><label for="pay-month">Pay month</label><input id="pay-month" type="month"></div>
       <div><label for="org">Organisation</label><input id="org" placeholder="On every payslip" autocomplete="organization"></div>
     </div>
-    <label for="logo">Logo on the payslips (optional)</label>
+  </div>
+
+  <div class="card" id="look">
+    <h2>How your payslips look</h2>
+    <p class="lead">Use DataClerk's payslip with your company's name and logo, or your company's own payslip template.</p>
+    <label for="logo">Company logo (PNG or JPG)</label>
     <div style="display:flex;gap:10px;align-items:center"><input id="logo" type="file" accept="image/png,image/jpeg">
-      <img id="logo-preview" alt="Your logo" style="height:40px;border-radius:6px" hidden></div>
+      <img id="logo-preview" alt="Your logo" style="height:40px;border-radius:6px" hidden>
+      <button class="btn ghost small" id="logo-remove" hidden>Remove</button></div>
+    <div class="grid2">
+      <div><label for="look-address">Address or phone (under the name)</label><input id="look-address" placeholder="e.g. P.O. Box 45, Obuasi"></div>
+      <div><label for="look-colour">Company colour</label><input id="look-colour" type="color" value="#0a2a5e" style="height:44px;padding:4px"></div>
+      <div><label for="look-contact">Staff ask questions to</label><input id="look-contact" placeholder="e.g. payroll@company.com.gh"></div>
+      <div><label for="look-signatory">Prepared by</label><input id="look-signatory" placeholder="e.g. Ama Owusu, Payroll Officer"></div>
+    </div>
+    <label for="template" style="margin-top:12px">Your own payslip template (optional)</label>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="btn filebtn">Choose a Word or PDF template<input id="template" type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></span>
+      <button class="btn ghost small" id="template-remove" hidden>Stop using it</button></div>
+    <p class="note" id="template-note">In Word, type your sheet's column names in double curly brackets where the values go – {{Name}}, {{Basic Salary}}, {{Net Pay}}. A PDF template needs form fields named the same way. Word templates make Word payslips (they cannot be locked); PDF templates make locked PDFs.</p>
   </div>
 
   <div class="card">

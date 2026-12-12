@@ -10,6 +10,47 @@ export const money = (v) => (Number(v) || 0).toLocaleString("en-GH", { minimumFr
 const safe = (text) => String(text ?? "").replace(/[₵¢]/g, "GHS ").replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
   .replace(/[–—]/g, "-").replace(/[^\x20-\x7E\xA0-\xFF]/g, "?");
 
+export const normKey = (k) => String(k).toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function wrap(textValue, width) {
+  const words = String(textValue).split(/\s+/), lines = [];
+  let line = "";
+  for (const word of words) {
+    if ((line + " " + word).trim().length > width) { lines.push(line.trim()); line = word; } else line += " " + word;
+  }
+  if (line.trim()) lines.push(line.trim());
+  return lines;
+}
+
+const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+  "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+function belowThousand(n) {
+  const parts = [];
+  if (n >= 100) { parts.push(`${ONES[Math.floor(n / 100)]} hundred`); n %= 100; if (n) parts.push("and"); }
+  if (n >= 20) parts.push(TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : ""));
+  else if (n) parts.push(ONES[n]);
+  return parts.join(" ");
+}
+
+/** 10700 → "Ten thousand, seven hundred Ghana cedis" (same words as the Windows app). */
+export function amountInWords(value) {
+  const amount = Math.round(Number(value) * 100) / 100;
+  if (!isFinite(amount) || amount < 0 || amount >= 1e12) return "";
+  let cedis = Math.floor(amount), pesewas = Math.round((amount - cedis) * 100);
+  if (pesewas === 100) { cedis += 1; pesewas = 0; }
+  const words = [];
+  let rest = cedis;
+  for (const [size, name] of [[1e9, "billion"], [1e6, "million"], [1e3, "thousand"], [1, ""]]) {
+    if (rest >= size) { const chunk = Math.floor(rest / size); rest %= size; words.push((belowThousand(chunk) + (name ? " " + name : "")).trim()); }
+  }
+  let said = words.length ? words.join(", ") : "zero";
+  if (cedis % 1000 && cedis % 1000 < 100 && words.length > 1) said = words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
+  said += " Ghana cedi" + (cedis === 1 ? "" : "s");
+  if (pesewas) said += ` and ${belowThousand(pesewas)} pesewa` + (pesewas === 1 ? "" : "s");
+  return said[0].toUpperCase() + said.slice(1);
+}
+
 export function tools(PDFLib) {
   const { PDFDocument, StandardFonts, rgb, PageSizes } = PDFLib;
   const colour = (c) => rgb(c[0], c[1], c[2]);
@@ -23,7 +64,14 @@ export function tools(PDFLib) {
     } catch (e) { return null; }
   }
 
-  /** One payslip page. p = calculatePerson(...) result; info = {organisation, month, logo}. */
+  const hexColour = (hex) => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+    const v = m ? m[1] : "0A2A5E";
+    return [parseInt(v.slice(0, 2), 16) / 255, parseInt(v.slice(2, 4), 16) / 255, parseInt(v.slice(4, 6), 16) / 255];
+  };
+
+  /** One A4 payslip (same layout as the Windows app). p = calculatePerson(...);
+   *  info = {organisation, month, logo, address, colour, contact, signatory}. */
   async function payslip(p, info, password = "") {
     const doc = await PDFDocument.create();
     doc.setTitle(safe(`Payslip ${p.name} ${info.month}`));
@@ -31,67 +79,144 @@ export function tools(PDFLib) {
     const page = doc.addPage(A4);
     const regular = await doc.embedFont(StandardFonts.Helvetica);
     const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-    const left = 48, width = A4[0] - 96;
-    let y = A4[1] - 60;
-    const text = (t, x, yy, size = 10, font = regular, c = [0, 0, 0]) =>
+    const BRAND = hexColour(info.colour), GOLD = [0.788, 0.635, 0.153], INK = [0.106, 0.137, 0.2];
+    const MUTED = [0.373, 0.42, 0.494], RULE = [0.835, 0.863, 0.902], PALE = [0.953, 0.965, 0.98], WHITE = [1, 1, 1];
+    const left = 51, width = A4[0] - 102;
+    const text = (t, x, yy, size = 9.5, font = regular, c = INK) =>
       page.drawText(safe(t), { x, y: yy, size, font, color: colour(c) });
-    const right = (t, xr, yy, size = 10, font = regular, c = [0, 0, 0]) =>
+    const right = (t, xr, yy, size = 9.5, font = regular, c = INK) =>
       text(t, xr - font.widthOfTextAtSize(safe(t), size), yy, size, font, c);
+    const box = (x, yy, w, h, fill, border) => page.drawRectangle({ x, y: yy, width: w, height: h,
+      color: fill ? colour(fill) : undefined, borderColor: border ? colour(border) : undefined, borderWidth: border ? 0.6 : 0 });
+    let y = A4[1] - 51;
 
+    // header band
+    const bandH = 78;
+    box(left, y - bandH, width, bandH, BRAND);
+    box(left, y - bandH - 3, width, 3, GOLD);
+    let x = left + 14;
     const logo = await embedLogo(doc, info.logo);
-    let headX = left;
     if (logo) {
-      const h = 42, w = (logo.width / logo.height) * h;
-      page.drawImage(logo, { x: left, y: y - 30, width: w, height: h });
-      headX = left + w + 14;
+      const h = 46, w = Math.min((logo.width / logo.height) * h, 120);
+      box(x, y - bandH / 2 - h / 2 - 6, w + 12, h + 12, WHITE);
+      page.drawImage(logo, { x: x + 6, y: y - bandH / 2 - h / 2, width: w, height: h });
+      x += w + 26;
     }
-    text(info.organisation || "Payslip", headX, y, 18, bold, DARK);
-    text(`Payslip${info.month ? " - " + info.month : ""}`, headX, y - 16, 9, regular, GREY);
-    y -= 56;
+    text(info.organisation || "Payslip", x, y - 34, 16, bold, WHITE);
+    if (info.address) text(info.address, x, y - 50, 8.5, regular, [0.9, 0.925, 0.96]);
+    right("PAYSLIP", left + width - 14, y - 34, 19, bold, WHITE);
+    if (info.month) right(info.month, left + width - 14, y - 50, 9, regular, [0.9, 0.925, 0.96]);
+    y -= bandH + 18;
 
-    const who = [["Name", p.name], ["Staff ID", p.staffId], ["Phone", p.phone], ["Email", p.email]].filter(([, v]) => v);
-    who.forEach(([k, v], i) => {
-      const col = i % 2, row = Math.floor(i / 2);
-      const x = left + col * (width / 2), yy = y - row * 18;
-      text(k, x, yy, 9, regular, GREY);
-      text(v, x + 70, yy, 10, bold);
+    // employee details
+    const details = [["Employee", p.name], ["Staff ID", p.staffId], ["Pay period", info.month], ["Residency", p.resident],
+      ["Phone", p.phone], ["Email", p.email]].filter(([, v]) => v);
+    const rows = Math.ceil(details.length / 2), rowH = 24;
+    box(left, y - rows * rowH, width, rows * rowH, PALE, RULE);
+    details.forEach(([k, v], i) => {
+      const col = i % 2, row = Math.floor(i / 2), xx = left + 10 + col * (width / 2), yy = y - row * rowH - 15;
+      text(k, xx, yy, 7.5, regular, MUTED);
+      text(String(v).slice(0, 34), xx + 78, yy, 10, bold);
+      if (row < rows - 1 && col === 0) page.drawLine({ start: { x: left, y: y - (row + 1) * rowH },
+        end: { x: left + width, y: y - (row + 1) * rowH }, thickness: 0.4, color: colour(RULE) });
     });
-    y -= Math.ceil(who.length / 2) * 18 + 16;
+    y -= rows * rowH + 18;
 
-    const block = (x, heading, rows, totalLabel, total) => {
-      const w = width / 2 - 8;
-      let yy = y;
-      page.drawRectangle({ x, y: yy - 6, width: w, height: 22, color: colour(SOFT) });
-      text(heading, x + 8, yy + 1, 10, bold);
-      right("GHS", x + w - 8, yy + 1, 10, bold);
-      yy -= 24;
-      for (const [label, value] of rows) {
-        if (!value) continue;
-        text(label, x + 8, yy, 10);
-        right(money(value), x + w - 8, yy, 10);
-        yy -= 18;
-      }
-      page.drawLine({ start: { x, y: yy + 12 }, end: { x: x + w, y: yy + 12 }, thickness: 0.6, color: colour(LINE) });
-      text(totalLabel, x + 8, yy - 2, 10, bold);
-      right(money(total), x + w - 8, yy - 2, 10, bold);
-      return yy - 2;
-    };
-    const earnings = [["Basic salary", p.basic], ["Allowances", p.allowances], ["Bonus", p.bonus], ["Overtime", p.overtime]];
+    // earnings and deductions, same height
+    const earnings = [["Basic salary", p.basic], ["Allowances", p.allowances], ["Bonus", p.bonus], ["Overtime", p.overtime]]
+      .filter(([, v]) => v);
     const deductions = [["SSNIT (5.5%)", p.ssnit], ["PAYE", p.paye], ["Bonus tax", p.bonusTax], ["Overtime tax", p.overtimeTax],
-                        ["Tier 3 (provident)", p.tier3], ["Other deductions", p.other]];
-    const a = block(left, "Earnings", earnings, "Gross pay", p.gross);
-    const b = block(left + width / 2 + 8, "Deductions", deductions, "Total deductions", p.deductions);
-    y = Math.min(a, b) - 30;
+      ["Tier 3 (provident)", p.tier3], ["Other deductions", p.other]].filter(([, v]) => v);
+    const tall = Math.max(earnings.length, deductions.length, 5), half = width / 2 - 6, line = 21;
+    const table = (x0, heading, lines, totalLabel, total) => {
+      let yy = y;
+      box(x0, yy - 24, half, 24, BRAND);
+      text(heading, x0 + 8, yy - 16, 9.5, bold, WHITE);
+      right("GHS", x0 + half - 8, yy - 16, 9.5, bold, WHITE);
+      yy -= 24;
+      for (let i = 0; i < tall; i++) {
+        if (lines[i]) { text(lines[i][0], x0 + 8, yy - 14, 9.5); right(money(lines[i][1]), x0 + half - 8, yy - 14, 9.5); }
+        yy -= line;
+        page.drawLine({ start: { x: x0, y: yy }, end: { x: x0 + half, y: yy }, thickness: 0.3, color: colour(RULE) });
+      }
+      box(x0, yy - 26, half, 26, PALE);
+      page.drawLine({ start: { x: x0, y: yy }, end: { x: x0 + half, y: yy }, thickness: 0.8, color: colour(BRAND) });
+      text(totalLabel, x0 + 8, yy - 17, 9.5, bold);
+      right(money(total), x0 + half - 8, yy - 17, 9.5, bold);
+      box(x0, yy - 26, half, y - yy + 26, null, RULE);
+      return yy - 26;
+    };
+    const bottom = table(left, "Earnings", earnings, "Gross pay", p.gross);
+    table(left + half + 12, "Deductions", deductions, "Total deductions", p.deductions);
+    y = bottom - 18;
 
-    page.drawRectangle({ x: left, y: y - 12, width, height: 40, color: colour(TEAL) });
-    text("Net pay", left + 14, y + 2, 12, bold, [1, 1, 1]);
-    right(`GHS ${money(p.net)}`, left + width - 14, y + 1, 15, bold, [1, 1, 1]);
-    y -= 40;
-    text(`For your records - Employer SSNIT (13%): GHS ${money(p.employerSsnit)}  -  Tier 2 (5%): GHS ${money(p.tier2)}  -  ` +
-         `Chargeable income: GHS ${money(p.chargeable)}`, left, y, 8, regular, GREY);
-    text(`Made with DataClerk on ${new Date().toLocaleDateString("en-GB")}.`, left, y - 14, 8, regular, GREY);
+    // summary and net pay
+    const sumH = 52, wA = width * 0.28, wC = width * 0.44;
+    box(left, y - sumH, wA * 2, sumH, PALE, RULE);
+    page.drawLine({ start: { x: left + wA, y: y - sumH }, end: { x: left + wA, y }, thickness: 0.6, color: colour(RULE) });
+    box(left + wA * 2, y - sumH, wC, sumH, BRAND);
+    text("Gross pay", left + 12, y - 16, 8, regular, MUTED);
+    text(`GHS ${money(p.gross)}`, left + 12, y - 38, 13, bold);
+    text("Total deductions", left + wA + 12, y - 16, 8, regular, MUTED);
+    text(`GHS ${money(p.deductions)}`, left + wA + 12, y - 38, 13, bold);
+    text("NET PAY", left + wA * 2 + 12, y - 16, 9, bold, WHITE);
+    text(`GHS ${money(p.net)}`, left + wA * 2 + 12, y - 41, 18, bold, WHITE);
+    y -= sumH + 13;
+    const said = amountInWords(p.net);
+    if (said) text(`Net pay in words: ${said} only.`, left + 4, y, 8.5, regular, MUTED);
+    y -= 24;
+
+    // employer contributions
+    const employer = [["Employer SSNIT (13%)", p.employerSsnit], ["Tier 2 (5%)", p.tier2], ["Chargeable income", p.chargeable]]
+      .filter(([, v]) => v);
+    if (employer.length) {
+      text("Paid by the employer and for your records", left, y, 9, bold, BRAND);
+      page.drawLine({ start: { x: left, y: y - 5 }, end: { x: left + half, y: y - 5 }, thickness: 0.8, color: colour(BRAND) });
+      y -= 21;
+      for (const [k, v] of employer) {
+        text(k, left + 2, y, 9.5);
+        right(`GHS ${money(v)}`, left + half, y, 9.5);
+        page.drawLine({ start: { x: left, y: y - 6 }, end: { x: left + half, y: y - 6 }, thickness: 0.3, color: colour(RULE) });
+        y -= 19;
+      }
+      y -= 12;
+    }
+
+    // notes, signatures, footer
+    const note = "This payslip is confidential. If anything on it looks wrong, please reply to the email it came with or contact "
+      + (info.contact || "the payroll office") + ".";
+    wrap(note, 98).forEach((part, i) => text(part, left + 4, y - i * 11, 8, regular, MUTED));
+    y -= 58;
+    page.drawLine({ start: { x: left, y }, end: { x: left + width * 0.4, y }, thickness: 0.6, color: colour(MUTED) });
+    page.drawLine({ start: { x: left + width * 0.6, y }, end: { x: left + width, y }, thickness: 0.6, color: colour(MUTED) });
+    text(info.signatory || "Prepared by (Payroll)", left, y - 11, 8, regular, MUTED);
+    text("Approved by", left + width * 0.6, y - 11, 8, regular, MUTED);
+    const foot = `Computer-generated payslip - made with DataClerk on ${new Date().toLocaleDateString("en-GB")}`;
+    text(foot, left + width / 2 - regular.widthOfTextAtSize(foot, 7.5) / 2, y - 38, 7.5, regular, MUTED);
     if (password) lock(doc, password);
     return doc.save();
+  }
+
+  /** A company's PDF payslip with form fields named after the columns (Name, Net Pay …): filled, flattened, locked. */
+  async function fillPdfForm(templateBytes, values, password = "") {
+    const doc = await PDFDocument.load(templateBytes);
+    const form = doc.getForm();
+    const lookup = Object.fromEntries(Object.entries(values).map(([k, v]) => [normKey(k), v]));
+    let filled = 0;
+    for (const field of form.getFields()) {
+      const value = lookup[normKey(field.getName())];
+      if (value === undefined || typeof field.setText !== "function") continue;
+      field.setText(safe(value));
+      filled++;
+    }
+    form.flatten();
+    if (password) lock(doc, password);
+    return { bytes: await doc.save(), filled };
+  }
+
+  async function pdfFormFields(templateBytes) {
+    const doc = await PDFDocument.load(templateBytes);
+    return doc.getForm().getFields().map((f) => f.getName());
   }
 
   function lock(doc, password) {
@@ -193,7 +318,7 @@ export function tools(PDFLib) {
     return doc.save();
   }
 
-  return { payslip, lockPdf, picturesToPdf, mergePdfs, splitPdf, pageCount, tablePdf };
+  return { payslip, fillPdfForm, pdfFormFields, lockPdf, picturesToPdf, mergePdfs, splitPdf, pageCount, tablePdf };
 }
 
 export function parsePages(text, count) {

@@ -1,13 +1,15 @@
 // DataClerk web app – phones, tablets and Mac. Works offline after the first visit; nothing leaves the device.
 import { calculate, calculatePerson, staffFromRows, RATES } from "./payroll.js";
-import { tools, money, randomText } from "./pdfs.js";
+import { tools, money, randomText, amountInWords } from "./pdfs.js";
+import { fillDocx, templateBlanks } from "./templates.js";
 import * as ed from "./lib/ed25519.js";
 import * as mail from "./mail.js";
 import { initTools, wireResultButtons, readTables, excelFile, csvFile } from "./tools-ui.js";
 
-export const VERSION = "1.3.3";
+export const VERSION = "1.4.0";
 // What changed, shown once after an update (newest first). Add a line for every new version.
 const WHATS_NEW = [
+  ["1.4.0", "Payslips look professional: a full A4 layout with your company name, logo, address and colour, net pay in words and signature lines. Or use your company's own payslip template – a Word file with {{Name}} style blanks, or a PDF form."],
   ["1.3.3", "Clearer email messages: if your Microsoft account cannot send email (for example one made with a Gmail address), DataClerk now says so in plain words and tells you what to use instead."],
   ["1.3.2", "Updates now install by themselves the moment you open the app – no button to press, and every tab works straight away."],
   ["1.3.0", "New Tools tab: Check & Fix, Find Duplicates, Totals & Chart, Filter, Look Up, Stack, Split, Bank & MoMo Reconciliation, Reconcile Amounts, Budget vs Actual and Hide Personal Details. Convert can now do Excel ↔ CSV, Excel to PDF, and zip / unzip. Payroll now checks what was actually paid."],
@@ -222,22 +224,108 @@ function runPayroll() {
   $("#results").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// ------------------------------------------------------------------ how the payslips look (1.4.0)
+const DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+function lookInfo() {
+  return { organisation: $("#org").value.trim(), month: monthWords(), logo: store.get("logo"),
+           address: store.get("lookAddress", ""), colour: store.get("lookColour", "#0a2a5e"),
+           contact: store.get("lookContact", ""), signatory: store.get("lookSignatory", "") };
+}
+
+function templateBytes() {
+  const t = store.get("template");
+  return t ? { name: t.name, kind: t.kind, bytes: Uint8Array.from(atob(t.data), (c) => c.charCodeAt(0)) } : null;
+}
+
+/** Every value a company template can ask for: the person's own sheet columns, then the worked-out figures. */
+function slipValues(p, info) {
+  return { ...(p.row || {}), Name: p.name, "Staff ID": p.staffId, Email: p.email, Phone: p.phone, Organisation: info.organisation,
+    "Pay Month": info.month, Period: info.month, "Basic Salary": money(p.basic), Allowances: money(p.allowances),
+    Bonus: money(p.bonus), Overtime: money(p.overtime), "Gross Pay": money(p.gross), "SSNIT (5.5%)": money(p.ssnit),
+    SSNIT: money(p.ssnit), PAYE: money(p.paye), "Bonus Tax": money(p.bonusTax), "Overtime Tax": money(p.overtimeTax),
+    "Tier 3 (employee)": money(p.tier3), "Other Deductions": money(p.other), "Total Deductions": money(p.deductions),
+    "Net Pay": money(p.net), "Net Pay in Words": amountInWords(p.net), "Employer SSNIT (13%)": money(p.employerSsnit),
+    "Tier 2 (5%)": money(p.tier2), "Chargeable Income": money(p.chargeable), Resident: p.resident,
+    Date: new Date().toLocaleDateString("en-GB") };
+}
+
+function showTemplate() {
+  const t = store.get("template");
+  $("#template-remove").hidden = !t;
+  if (t) {
+    $("#template-note").textContent = `Using your template “${t.name}”` + (t.kind === "docx"
+      ? " – each person gets a Word payslip (Word files cannot be locked)." : " – each person gets a PDF payslip.")
+      + (t.blanks ? ` ${t.blanks}` : "");
+  } else {
+    $("#template-note").textContent = "In Word, type your sheet's column names in double curly brackets where the values go – "
+      + "{{Name}}, {{Basic Salary}}, {{Net Pay}}. A PDF template needs form fields named the same way. Word templates make "
+      + "Word payslips (they cannot be locked); PDF templates make locked PDFs.";
+  }
+}
+
+async function chooseTemplate(file) {
+  if (file.size > 3000000) return toast("Use a template under 3 MB – a smaller logo picture inside it helps.");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const kind = /\.pdf$/i.test(file.name) ? "pdf" : /\.docx$/i.test(file.name) ? "docx" : "";
+  if (!kind) return toast("Choose a Word (.docx) or PDF template.");
+  let blanks;
+  try {
+    const names = kind === "docx" ? templateBlanks(bytes) : await pdfTools().pdfFormFields(bytes);
+    if (!names.length) return toast(kind === "docx" ? "No {{blanks}} found in that Word file. Type the column names in double "
+      + "curly brackets, e.g. {{Name}} and {{Net Pay}}." : "That PDF has no form fields to fill. Add fields named after your columns.", 7000);
+    blanks = `It fills ${names.length} blank${names.length === 1 ? "" : "s"}: ${names.slice(0, 6).join(", ")}${names.length > 6 ? "…" : ""}.`;
+  } catch (e) {
+    return toast("That template could not be read: " + e.message, 6000);
+  }
+  let text = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  store.set("template", { name: file.name, kind, data: btoa(text), blanks });
+  store.set("lookAsked", true);
+  if (kind === "docx" && $("#lock-slips").checked) $("#lock-slips").checked = false;
+  showTemplate();
+  slipFiles = [];
+  toast("Your payslip template will be used.");
+}
+
 async function makePayslips() {
   if (!lastRun || !canSave()) return;
-  const lock = $("#lock-slips").checked;
+  if (!store.get("lookAsked")) {
+    store.set("lookAsked", true);
+    if (confirm("Add your company's logo or own payslip template first?\n\nOK – set it up now\nCancel – use DataClerk's payslip")) {
+      $("#look").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+  }
+  const template = templateBytes();
+  let lock = $("#lock-slips").checked;
+  if (template && template.kind === "docx" && lock) {
+    return toast("Word payslips cannot be locked. Untick “Lock each payslip”, or use a PDF template or DataClerk's payslip.", 7000);
+  }
   if (lock) {
     const missing = lastRun.people.filter((p) => !p.staffId);
     if (missing.length) return toast(`${missing.length} people have no Staff ID, so their payslips cannot be locked. Add it first.`, 6000);
   }
   const button = $("#make-slips");
   button.disabled = true;
-  const info = { organisation: $("#org").value.trim(), month: monthWords(), logo: store.get("logo") };
+  const info = lookInfo();
   const files = [];
+  const unfilled = new Set();
   try {
     for (const [i, p] of lastRun.people.entries()) {
       button.textContent = `Making ${i + 1} of ${lastRun.people.length}…`;
-      const bytes = await pdfTools().payslip(p, info, lock ? p.staffId : "");
-      files.push({ name: cleanName(`${p.name || p.staffId} - ${info.month}`) + ".pdf", bytes, person: p });
+      const stem = cleanName(`${p.name || p.staffId} - ${info.month}`);
+      if (template && template.kind === "docx") {
+        const out = fillDocx(template.bytes, slipValues(p, info));
+        out.missing.forEach((m) => unfilled.add(m));
+        files.push({ name: stem + ".docx", bytes: out.bytes, person: p, type: DOCX_TYPE });
+      } else if (template) {
+        const out = await pdfTools().fillPdfForm(template.bytes, slipValues(p, info), lock ? p.staffId : "");
+        files.push({ name: stem + ".pdf", bytes: out.bytes, person: p });
+      } else {
+        const bytes = await pdfTools().payslip(p, info, lock ? p.staffId : "");
+        files.push({ name: stem + ".pdf", bytes, person: p });
+      }
     }
   } catch (e) {
     toast("The payslips could not be made: " + e.message, 6000);
@@ -245,6 +333,7 @@ async function makePayslips() {
     button.disabled = false;
     button.textContent = "Make payslips";
   }
+  if (unfilled.size) toast(`Left empty (not in your sheet): ${[...unfilled].slice(0, 5).join(", ")}`, 6000);
   if (!files.length) return;
   slipFiles = files;
   slipsLocked = lock;
@@ -507,9 +596,20 @@ export function start() {
     if (!file) return;
     if (file.size > 600000) return toast("Use a smaller logo picture (under 600 KB).");
     const reader = new FileReader();
-    reader.onload = () => { store.set("logo", reader.result); $("#logo-preview").src = reader.result; $("#logo-preview").hidden = false; };
+    reader.onload = () => { store.set("logo", reader.result); store.set("lookAsked", true); $("#logo-preview").src = reader.result;
+      $("#logo-preview").hidden = false; $("#logo-remove").hidden = false; slipFiles = []; };
     reader.readAsDataURL(file);
   };
+  $("#logo-remove").hidden = !logo;
+  $("#logo-remove").onclick = () => { store.set("logo", null); $("#logo-preview").hidden = true; $("#logo-remove").hidden = true; slipFiles = []; };
+  for (const [id, keyName, fallback] of [["#look-address", "lookAddress", ""], ["#look-colour", "lookColour", "#0a2a5e"],
+                                         ["#look-contact", "lookContact", ""], ["#look-signatory", "lookSignatory", ""]]) {
+    $(id).value = store.get(keyName, fallback);
+    $(id).onchange = () => { store.set(keyName, $(id).value.trim()); store.set("lookAsked", true); slipFiles = []; };
+  }
+  $("#template").onchange = (e) => e.target.files[0] && chooseTemplate(e.target.files[0]).finally(() => (e.target.value = ""));
+  $("#template-remove").onclick = () => { store.set("template", null); showTemplate(); slipFiles = []; toast("Back to DataClerk's payslip."); };
+  showTemplate();
   $("#import").onchange = (e) => e.target.files[0] && importStaff(e.target.files[0]).finally(() => (e.target.value = ""));
   $("#add-person").onclick = () => editPerson();
   $("#run-pay").onclick = runPayroll;

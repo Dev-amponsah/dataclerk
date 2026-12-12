@@ -1,5 +1,5 @@
 {
-  "version": "1.51.0",
+  "version": "1.53.0",
   "url": "https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe",
-  "notes": "Safer payslips: lock each payslip with the person's own password (Staff ID, Ghana Card), add your logo, and resend only the emails that did not go."
+  "notes": "New: Purchase Orders & Suppliers (late deliveries, invoice problems, split orders, spend by supplier), people and roles for teams, and payslips with your company's look \u2013 your own Word template or your logo on a new full-page design."
 }

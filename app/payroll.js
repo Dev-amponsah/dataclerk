@@ -90,7 +90,7 @@ export function calculatePerson(person, monthIso) {
     basic: r2(basic), allowances: r2(allowances), bonus: r2(bonus), overtime: r2(overtime), gross,
     ssnit: worker, tier3: r2(tier3), chargeable, paye: tax, bonusTax, overtimeTax: otTax, other: r2(other),
     deductions, net: r2(gross - deductions), employerSsnit: employer, tier1, tier2,
-    resident: nonResident ? "No (25% flat)" : "Yes",
+    resident: nonResident ? "No (25% flat)" : "Yes", row: person.row || {},
     ...paidCheck(person, { ssnit: worker, paye: totalTax, net: r2(gross - deductions) }),
   };
 }
@@ -162,6 +162,7 @@ export function staffFromRows(rows) {
     bonus: num(row[found.bonus]), overtime: num(row[found.overtime]), tier3: num(row[found.tier3]),
     other: found.other.reduce((t, c) => t + num(row[c]), 0),
     resident: found.resident ? String(row[found.resident] ?? "") : "",
+    row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, v instanceof Date ? v.toLocaleDateString("en-GB") : String(v ?? "")])),
     ...Object.fromEntries(["paid_ssnit", "paid_paye", "paid_net"].filter((k) => found[k]).map((k) => [k, row[found[k]]])),
   })).filter((p) => p.name || p.staffId || p.basic);
   return { staff, found };
