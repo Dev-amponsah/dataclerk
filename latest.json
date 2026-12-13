@@ -1,5 +1,5 @@
 {
-  "version": "1.53.0",
+  "version": "1.54.0",
   "url": "https://github.com/Dev-amponsah/dataclerk/releases/latest/download/DataClerkSetup.exe",
-  "notes": "New: Purchase Orders & Suppliers (late deliveries, invoice problems, split orders, spend by supplier), people and roles for teams, and payslips with your company's look \u2013 your own Word template or your logo on a new full-page design."
+  "notes": "New: roles by department \u2013 give HR, Payroll, Procurement and other departments their own role in one step. Also in recent updates: Purchase Orders & Suppliers and payslips with your company's look."
 }
